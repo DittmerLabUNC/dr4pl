@@ -345,7 +345,7 @@ vcov.dr4pl <- function(object, ...) {
   C.hat <- HessianLogIC50(retheta, x, y)/2  # Estimated variance-covariance matrix
 
   # If the Hessian matrix is not positive definite, use
-  if(!matrixcalc::is.positive.semi.definite(C.hat)) {
+  if(!is_positive_semi_definite(C.hat)) {
 
     Jacobian <- DerivativeFLogIC50(retheta, x)
     C.hat <- t(Jacobian)%*%Jacobian
