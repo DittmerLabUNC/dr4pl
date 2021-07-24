@@ -3,6 +3,8 @@
 
 `%||%` <- function(a, b) if (is.null(a)) b else a
 
+`%theta%` <- function(a,b) if(is.null(a)) b else new_dr4pl_theta(a)
+
 #' @name is_positive_semi_definite
 #' @description drop and replace for matrixcalc::is.positive.semi.definite.
 #' This is the only function we use from said package, thus it does not
