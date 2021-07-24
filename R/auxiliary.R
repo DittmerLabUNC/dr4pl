@@ -53,15 +53,15 @@ confint.dr4pl <- function(object, parm = NULL, level = 0.95, ...) {
   f <- MeanResponseLogIC50(x, retheta)
 
   #Based on Saber Wiley section 5.1
-  # Using 1/2H or Jecobian to Covariance matrix
-  # this matrix, allong with the sqrt of the error sum of square
+  # Using 1/2H or Jacobean to Covariance matrix
+  # this matrix, along with the sqrt of the error sum of square
   # can approximate the confidence intervals
   vcov.mat <- vcov(object, parm)  # Variance-covariance matrix
 
   ESS <- sqrt(sum((y - f)^2)/(n - 4))
 
   q.t <- qt(1 - (1 - level)/2, df = n - 4)
-  std.err <- RSS*sqrt(diag(vcov.mat))  # Standard error
+  std.err <- ESS*sqrt(diag(vcov.mat))  # Standard error
   ci.table <- cbind(retheta - q.t*std.err, retheta + q.t*std.err)
   ci.table[2, ] <- 10^ci.table[2, ]
 
@@ -104,12 +104,25 @@ coef.dr4pl <- function(object, ...) {
   object$parameters
 }
 
+
+#' @name gof
+#' @title Perform the goodness-of-fit (gof) test for a model.
+#'
+#' @description S3 method for a model object
+#'
+#' @param object A model object
+#' @param ... dots for future extensions
+#'
+#' @return data.frame with goodness-of-fit results
+#'
+#' @export
+gof <- function(object, ...) UseMethod('gof')
+
+#' @name gof-dr4pl
 #' @title Perform the goodness-of-fit (gof) test for the 4PL model.
 #'
 #' @description Perform the goodness-of-fit (gof) test for the 4PL model when there
 #'   are at least two replicates for each dose level.
-#'
-#' @name gof.dr4pl
 #'
 #' @param object An object of the dr4pl class.
 #' @param n.signif.digit Number of significant digits after the decimal point to be
@@ -130,7 +143,6 @@ coef.dr4pl <- function(object, ...) {
 #' gof.dr4pl(obj.dr4pl)  # Print the goodness-of-fit test results
 #'
 #' @references \insertRef{Seber1989}{dr4pl}
-#'
 #' @export
 gof.dr4pl <- function(object, n.signif.digit = 4) {
 
