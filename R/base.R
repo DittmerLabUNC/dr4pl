@@ -214,28 +214,4 @@ HessianLogIC50 <- function(retheta, x, y) {
   return(hessian.re)
 }
 
-# Compute residuals.
-#
-# @param theta Parameters of a 4PL model.
-# @param x Vector of doses.
-# @param y Vector of responses.
-#
-# @return Vector of residuals.
-Residual <- function(theta, x, y) {
 
-  return(y - MeanResponse(x, theta))
-}
-
-# Compute residuals with a reparameterized model.
-#
-# @param retheta Parameters of a 4pl model among which the IC50 parameter is
-# transformed into a log 10 scale.
-# @param x Vector of doses.
-# @param y Vector of responses.
-#
-# @return Vector of residuals.
-ResidualLogIC50 <- function(retheta, x, y) {
-
-
-  return(y - MeanResponseLogIC50(x, retheta))
-}
