@@ -112,74 +112,7 @@ ErrFcn <- function(method.robust) {
   return(err.fcn)
 }
 
-# Compute the derivative values of the mean response function.
-#
-# @param theta Parameters of the 4PL model
-# @param x Dose levels
-#
-# @return Derivative values of the mean response function.
-DerivativeF <- function(theta, x) {
 
-  theta.1 <- theta[1]
-  theta.2 <- theta[2]
-  theta.3 <- theta[3]
-  theta.4 <- theta[4]
-
-  rho <- (x/theta.2)^theta.3
-
-  ### Compute derivatives
-  deriv.f.theta.1 <- 1 - 1/(1 + rho)
-  deriv.f.theta.2 <- (theta.4 - theta.1)*theta.3/theta.2*rho/(1 + rho)^2
-  deriv.f.theta.3 <- -(theta.4 - theta.1)*log(x/theta.2)*rho/(1 + rho)^2
-  deriv.f.theta.4 <- 1/(1 + rho)
-
-  # Handle limit cases
-  deriv.f.theta.1[rho == Inf] <- 1
-  deriv.f.theta.2[rho == Inf] <- 0
-  deriv.f.theta.3[rho == Inf] <- 0
-  deriv.f.theta.4[rho == Inf] <- 0
-
-  deriv.f.theta.1[rho == 0] <- 0
-  deriv.f.theta.2[rho == 0] <- 0
-  deriv.f.theta.3[rho == 0] <- 0
-  deriv.f.theta.4[rho == 0] <- 1
-
-  deriv.f.theta <- cbind(deriv.f.theta.1, deriv.f.theta.2, deriv.f.theta.3, deriv.f.theta.4)
-
-  # Check whether return values are appropriate
-  if(anyNA(deriv.f.theta)) {
-
-    stop("Some of the derivative values are NA's.")
-  }
-
-  return(deriv.f.theta)
-}
-
-# Compute the derivative values of the mean response function with respect to
-#   reparametrized parameters including the log 10 IC50 parameter.
-#
-# @param retheta Parameters obtained from the original parameters by
-#   \code{retheta[2] <- log10(theta[2])}.
-# @param x Dose levels.
-#
-# @return Derivative values of the mean response function.
-DerivativeFLogIC50 <- function(retheta, x) {
-
-  theta <- retheta
-  theta[2] <- 10^retheta[2]
-
-  deriv.f.theta <- DerivativeF(theta, x)
-  deriv.f.retheta <- deriv.f.theta
-  deriv.f.retheta[, 2] <- log(10)*theta[2]*deriv.f.theta[, 2]
-
-  # Check whether return values are appropriate
-  if(anyNA(deriv.f.retheta)) {
-
-    stop("Some of the derivative values are NA's.")
-  }
-
-  return(deriv.f.retheta)
-}
 
 # Compute gradient values of the sum-of-squares loss function.
 #
