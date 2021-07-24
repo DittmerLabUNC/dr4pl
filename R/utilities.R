@@ -30,8 +30,20 @@ is_positive_semi_definite <- function(x, tol = 1e-08) {
 }
 
 valid_dr4pl_theta <- function(x) {
-  if (length(x)!=4||x[2]<=0)
-    stop("dr4pl parameter should be of length 4 and the IC50/EC50 estiamte",
-         " should be positive")
+  abortifnot(length(x)==4,
+             "dr4pl theta should be of length 4.")
+  if (!inherits(x, "dr4pl_log10_theta"))
+    abortifnot(x[2]>0,
+               paste0("dr4pl theta[2] should be greater than 0."))
+  abortifnot(x[1]>x[4],
+             paste0("dr4pl theta[1] should be greater than theta[4],",
+                    " see `?dr4pl::dr4pl` for more details"))
   invisible(TRUE)
+}
+
+
+abortifnot <- function(expr, msg = NULL) {
+  msg <- msg %||% paste0("expression `", deparse(substitute(expr)),"` was not TRUE")
+  if(!expr)
+    stop(msg, call. = F)
 }
