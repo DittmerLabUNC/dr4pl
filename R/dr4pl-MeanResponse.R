@@ -49,7 +49,7 @@ MeanResponse.dr4pl_theta <- function(theta, z) {
 #' @rdname MeanResponse
 #'
 #' @export
-MeanResponse.dr4pl_log <- function(theta, z) {
+MeanResponse.dr4pl_log10 <- function(theta, z) {
   #x representing z(x) = 10^x
   #where x is dose level
   #and z is dose value

@@ -91,8 +91,8 @@ DerivativeF.dr4pl_log10 <- function(object, x) {
     )
 
   # Check whether return values are appropriate
-  if(anyNA(deriv.f.theta))
+  if(anyNA(derive.f.theta))
     stop("Some of the derivative values are NA's.")
 
-  return(deriv.f.theta)
+  return(derive.f.theta)
 }
