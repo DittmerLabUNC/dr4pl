@@ -1,16 +1,20 @@
 
 
 
-new_dr4pl_theta <- function(x) {
-  valid_dr4pl_theta(x)
-  structure(name_theta(x), class = c("dr4pl_theta", "dr4pl_param"))
+new_dr4pl_param <- function(x, type = "dr4pl_theta") {
+  x <- structure(x, class = c(type, "dr4pl_param"))
+  valid_dr4pl_param(x)
+  name_param(x)
 }
+
+new_dr4pl_theta <- function(x) new_dr4pl_param(x, type = "dr4pl_theta")
+new_dr4pl_log10 <- function(x) new_dr4pl_param(x, type = "dr4pl_log10")
 
 ParmToLog <- function(x) UseMethod('ParmToLog')
 ParmToLog.dr4pl_theta <- function(x){
   x[2] <- log10(x[2])
   class(x) <- replace(class(x), class(x)=="dr4pl_theta", "dr4pl_log10")
-  name_theta(x)
+  name_param(x)
 }
 ParmToLog.dr4pl_log10 <- function(x) {
   warning("Called ParmToLog when theta is already Log")
@@ -26,11 +30,11 @@ LogToParm.dr4pl_theta <- function(x) {
 LogToParm.dr4pl_log10 <- function(x) {
   x[2] <- 10^(x[2])
   class(x) <- replace(class(x), class(x)=="dr4pl_log10", "dr4pl_theta")
-  name_theta(x)
+  name_param(x)
 }
 
-name_theta <- function(theta) UseMethod('name_theta')
-name_theta.dr4pl_theta <- function(theta) {
+name_param <- function(theta) UseMethod('name_param')
+name_param.dr4pl_theta <- function(theta) {
   if(theta[3]<=0) {
     names(theta) <- c("UpperLimit", "IC50", "Slope", "LowerLimit")
   } else {
@@ -38,8 +42,8 @@ name_theta.dr4pl_theta <- function(theta) {
   }
   theta
 }
-name_theta.numeric <- name_theta.dr4pl_theta
-name_theta.dr4pl_log10 <- function(theta) {
+name_param.numeric <- name_param.dr4pl_theta
+name_param.dr4pl_log10 <- function(theta) {
   if(theta[3]<=0) {
     names(theta) <- c("UpperLimit", "Log(IC50)", "Slope", "LowerLimit")
   } else {

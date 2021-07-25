@@ -31,7 +31,7 @@ is_positive_semi_definite <- function(x, tol = 1e-08) {
   return(TRUE)
 }
 
-valid_dr4pl_theta <- function(x) {
+valid_dr4pl_param <- function(x) {
   abortifnot(length(x)==4,
              "dr4pl theta should be of length 4.")
   if (!inherits(x, "dr4pl_log10_theta"))
