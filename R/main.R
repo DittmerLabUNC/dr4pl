@@ -299,7 +299,7 @@ dr4pl.default <- function(dose,
   if(!method.robust=="squared") {
 
     theta <- obj$parameters  # Robust parameter estimates
-    residuals <- Residual(theta, dose, response)  # Residuals
+    residuals <- residuals(theta, dose, response)  # Residuals
 
     indices.outlier <- OutlierDetection(residuals)
 
@@ -345,7 +345,7 @@ dr4pl.default <- function(dose,
 
     ## Detect outliers and report them.
     theta <- obj.robust$parameters  # Robust parameter estimates
-    residuals <- Residual(theta, dose, response)  # Residuals
+    residuals <- residuals(theta, dose, response)  # Residuals
 
     indices.outlier <- OutlierDetection(residuals)
 
@@ -429,7 +429,7 @@ dr4plEst <- function(dose, response,
                      level,
                      upperl,
                      lowerl) {
-
+  browser()
   convergence <- TRUE
   x <- dose  # Vector of dose values
   y <- response  # Vector of responses
@@ -445,20 +445,8 @@ dr4plEst <- function(dose, response,
   ### When initial parameter estimates are given
   if(!is.null(init.parm)) {
 
-    # Check whether initial parameter estimates satisfy constraints
-    if(init.parm[2] <= 0) {
-
-      stop("The IC50 parameter should be positive.")
-    }
-
-    # Use given initial parameter estimates
-    retheta.init <- init.parm
-    retheta.init[2] <- log10(init.parm[2])
-
-    names(retheta.init) <- c("Upper limit", "Log10(IC50)", "Slope", "Lower limit")
-    if(init.parm[1]<init.parm[4]) {
-      stop(paste("Choose init.parm such that \u03B8\u2081 is greater than \u03B8\u2084. \n Choose \u03B8\u2083 >0 for increaseing trend and \u03B8\u2083 <0 for decreasing trend. \n"))
-    }
+    init.parm <- new_dr4pl_theta(init.parm)
+    retheta.init <- ParmToLog(init.parm)
 
     constr.mat <- matrix(c(1, 0, 0, -1), nrow = 1, ncol = 4)
     constr.vec <- 0
@@ -531,7 +519,6 @@ dr4plEst <- function(dose, response,
 
       stop(paste("Initial parameter values are not in the interior of the feasible region.\n"))
     }
-
     # Fit a 4PL model to data
     optim.dr4pl <- constrOptim(theta = retheta.init,
                                f = loss.fcn,
@@ -546,9 +533,7 @@ dr4plEst <- function(dose, response,
     loss <- optim.dr4pl$value
     hessian <- optim.dr4pl$hessian
     retheta <- optim.dr4pl$par
-
-    theta <- retheta
-    theta[2] <- 10^retheta[2]
+    theta <- LogToParm(retheta)
 
   ### When initial parameter values are not given.
   } else {
