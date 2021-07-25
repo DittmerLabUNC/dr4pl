@@ -107,7 +107,7 @@ plot.dr4pl <- function(x,
 
   if(type.curve == "all") {
 
-    a <- a + ggplot2::stat_function(fun = MeanResponse,
+    a <- a + ggplot2::stat_function(fun = MeanResponse.dr4pl_theta,
                                     args = list(theta = x$parameters),
                                     size = 1.2)
   }

@@ -63,6 +63,7 @@ TukeyBiweightLoss <- function(r) {
 #      - Huber: Huber's loss
 #      - Tukey: Tukey's biweight loss
 #
+# This will always expect a dr4pl_log10
 # @return Value of the sum of squared residuals.
 ErrFcn <- function(method.robust) {
 
@@ -99,7 +100,7 @@ ErrFcn <- function(method.robust) {
     }
 
     n <- length(y)
-    f <- MeanResponseLogIC50(x, retheta)
+    f <- MeanResponse.dr4pl_log10(retheta, x)
 
     if(anyNA(f)) {
 
@@ -124,10 +125,10 @@ ErrFcn <- function(method.robust) {
 # @return Gradient values of the sum-of-squares loss function.
 GradientSquaredLossLogIC50 <- function(retheta, x, y) {
 
-  f <- MeanResponseLogIC50(x, retheta)  # Mean response values
+  f <- MeanResponse.dr4pl_log10(retheta, x)  # Mean response values
   n <- length(x)  # Number of data observations
 
-  return(-2*(y - f)%*%DerivativeFLogIC50(retheta, x)/n)
+  return(-2*(y - f)%*%DerivativeF.dr4pl_log10(retheta, x)/n)
 }
 
 # Compute the Hessian matrix of the sum-of-squares loss function.
@@ -181,7 +182,7 @@ Hessian <- function(theta, x, y) {
   second.deriv.f[, , eta == Inf] <- 0
 
   deriv.f <- DerivativeF(theta, x)
-  residuals <- Residual(theta, x, y)
+  residuals <- residuals(theta, x, y)
 
   hessian <- 2*t(deriv.f)%*%deriv.f -
              2*tensor(A = second.deriv.f, B = residuals, alongA = 3, alongB = 1)
