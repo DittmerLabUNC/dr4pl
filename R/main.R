@@ -429,7 +429,7 @@ dr4plEst <- function(dose, response,
                      level,
                      upperl,
                      lowerl) {
-  browser()
+
   convergence <- TRUE
   x <- dose  # Vector of dose values
   y <- response  # Vector of responses
