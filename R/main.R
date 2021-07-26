@@ -110,7 +110,7 @@ dr4pl <- function(...)  UseMethod("dr4pl")
 #' @export
 dr4pl.formula <- function(formula,
                           data = list(),
-                          init.parm = NULL,
+                          init.parm = dr4pl_theta(),
                           trend = "auto",
                           method.init = "Mead",
                           method.robust = "squared",
@@ -163,7 +163,7 @@ dr4pl.formula <- function(formula,
 dr4pl.data.frame <- function(data,
                              dose,
                           response,
-                          init.parm = NULL,
+                          init.parm = dr4pl_theta(),
                           trend = "auto",
                           method.init = "Mead",
                           method.robust = "squared",
@@ -236,7 +236,7 @@ dr4pl.data.frame <- function(data,
 #' @export
 dr4pl.default <- function(dose,
                           response,
-                          init.parm = NULL,
+                          init.parm = dr4pl_theta(),
                           trend = "auto",
                           method.init = "Mead",
                           method.robust = "squared",
@@ -441,79 +441,17 @@ dr4plEst <- function(dose, response,
   grad <- GradientSquaredLossLogIC50
 
   tuning.barrier <- 1e-04  # Tuning parameter for the log Barrier method
-
+  
+  dr4pl_cnstr <- dr4pl_constr(lowerl, upperl)
   ### When initial parameter estimates are given
-  if(!is.null(init.parm)) {
+  if(!anyNA(init.parm)) {
 
     init.parm <- new_dr4pl_theta(init.parm)
     retheta.init <- ParmToLog(init.parm)
 
-    constr.mat <- matrix(c(1, 0, 0, -1), nrow = 1, ncol = 4)
-    constr.vec <- 0
-
-    # Impose a constraint on the slope parameter based on the function argument
-    # "trend".
-    if(trend == "decreasing") {
-
-      constr.mat <- rbind(constr.mat, matrix(c(0, 0, -1, 0), nrow = 1, ncol = 4))
-      constr.vec <- c(constr.vec, 0)
-    } else if(trend == "increasing") {
-
-      constr.mat <- rbind(constr.mat, matrix(c(0, 0, 1, 0), nrow = 1, ncol = 4))
-      constr.vec <- c(constr.vec, 0)
-    }
-
-    #Impose constraints on upper limit and or lower limit
-    #"upperl" and "lowerl"
-    if(!is.null(upperl)&!is.null(lowerl)){
-      if(any(upperl<lowerl)) {
-        stop("upperl must be greater than lowerl")
-      }
-    }
-    if(!is.null(upperl)){
-      if(is.numeric(upperl)&&(length(upperl)==4)) {
-        if(!is.infinite(upperl[1])){
-          constr.mat <- rbind(constr.mat, matrix(c(-1, 0, 0, 0), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, -1*upperl[1])
-        }
-        if(!is.infinite(upperl[2])){
-          constr.mat <- rbind(constr.mat, matrix(c(0, -1, 0, 0), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, -1*log10(upperl[2]))
-        }
-        if(!is.infinite(upperl[3])){
-          constr.mat <- rbind(constr.mat, matrix(c(0, 0, -1, 0), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, -1*upperl[3])
-        }
-        if(!is.infinite(upperl[4])){
-          constr.mat <- rbind(constr.mat, matrix(c(0, 0, 0, -1), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, -1*upperl[4])
-        }
-      } else {
-        stop("upperl must either be a numeric vector of length 4 or NULL")
-      }
-    }
-    if(!is.null(lowerl)){
-      if(is.numeric(lowerl)&&(length(lowerl)==4)){
-        if(!is.infinite(lowerl[1])){
-          constr.mat <- rbind(constr.mat, matrix(c(1, 0, 0, 0), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, lowerl[1])
-        }
-        if(!is.infinite(lowerl[2])){
-          constr.mat <- rbind(constr.mat, matrix(c(0, 1, 0, 0), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, log10(lowerl[2]))
-        }
-        if(!is.infinite(lowerl[3])){
-          constr.mat <- rbind(constr.mat, matrix(c(0, 0, 1, 0), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, lowerl[3])
-        }
-        if(!is.infinite(lowerl[4])){
-          constr.mat <- rbind(constr.mat, matrix(c(0, 0, 0, 1), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, lowerl[4])
-        }
-      } else {
-        stop("lowerl must either be a numeric vector of length 4 or NULL")
-      }
-    }
+    .cnstr <- make_dr4pl_constraints(dr4pl_cnstr, trend = trend)
+    constr.mat <- .cnstr$constr.mat
+    constr.vec <- .cnstr$constr.vec
 
     if(any(constr.mat%*%retheta.init<constr.vec)) {
 

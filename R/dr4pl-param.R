@@ -45,9 +45,9 @@ dr4pl_theta <- function(theta_1 = NA,
   new_dr4pl_param(x = c(theta_1, theta_2, theta_3, theta_4), type = type, allow.NA = T)
 }
 
-
-new_dr4pl_param <- function(x, type = "dr4pl_theta", allow.NA = F) {
-  x <- structure(x, class = c(type, "dr4pl_param"))
+new_dr4pl_param <- function(x, type = NA, allow.NA = F) {
+  obj_class <- if (!is.na(type)) c(type, "dr4pl_param") else "dr4pl_param"
+  x <- structure(x, class = obj_class)
   valid_dr4pl_param(x, allow.NA = allow.NA)
   name_param(x)
 }
@@ -80,7 +80,7 @@ LogToParm.dr4pl_log10 <- function(x) {
 
 name_param <- function(theta) UseMethod('name_param')
 name_param.dr4pl_theta <- function(theta) {
-  if(theta[3]<=0) {
+  if(is.na(theta[3])||theta[3]<=0) {
     names(theta) <- c("UpperLimit", "IC50", "Slope", "LowerLimit")
   } else {
     names(theta) <- c("UpperLimit", "EC50", "Slope", "LowerLimit")
@@ -89,7 +89,7 @@ name_param.dr4pl_theta <- function(theta) {
 }
 name_param.numeric <- name_param.dr4pl_theta
 name_param.dr4pl_log10 <- function(theta) {
-  if(theta[3]<=0) {
+  if(is.na(theta[3])||theta[3]<=0) {
     names(theta) <- c("UpperLimit", "Log(IC50)", "Slope", "LowerLimit")
   } else {
     names(theta) <- c("UpperLimit", "Log(EC50)", "Slope", "LowerLimit")
@@ -98,6 +98,7 @@ name_param.dr4pl_log10 <- function(theta) {
 }
 
 
+#' @export
 print.dr4pl_param <- function(x){
   txt <- mapply(FUN = function(nam, val){
     format(c(nam, as.character(val)), justify = "right")
@@ -122,8 +123,8 @@ valid_dr4pl_param.dr4pl_param <- function(theta, allow.NA = FALSE) {
       !anyNA(theta),
       "`dr4pl_param` cannot have NA values.")
   }
-  # enforce theta[1]>theta[4] iff both are already numeric
-  if (is.numeric(theta[1])&&is.numeric(theta[4])) {
+  # enforce theta[1]>theta[4] iff both are already numeric and not NA
+  if (!is.na(theta[1])&&!is.na(theta[4])) {
     abortifnot(
       theta[1]>theta[4],
       paste0("dr4pl theta_1 should be greater than theta_4,",
@@ -135,7 +136,7 @@ valid_dr4pl_param.dr4pl_theta <- function(theta, allow.NA = FALSE) {
   NextMethod('valid_dr4pl_param')
   #when on linear scale and theta[2] is numeric
   # enforce a positive theta
-  if (is.numeric(theta[2])) {
+  if (!is.na(theta[2])) {
     abortifnot(
       theta[2]>0,
       "dr4pl theta_2 should be greater than 0"

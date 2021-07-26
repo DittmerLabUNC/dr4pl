@@ -15,7 +15,7 @@ LazyData: TRUE
 URL: https://bitbucket.org/dittmerlab/dr4pl
 BugReports: https://bitbucket.org/dittmerlab/dr4pl/issues?status=new&status=open
 RdMacros: Rdpack
-RoxygenNote: 6.1.1
+RoxygenNote: 7.1.1
 Imports:
     ggplot2,
     Matrix,
