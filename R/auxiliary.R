@@ -266,12 +266,8 @@ IC <- function(object, inhib.percent) {
 #'
 #' obj.dr4pl <- dr4pl(Response ~ Dose, data = sample_data_5)
 #' print(obj.dr4pl)
+#' @export
 print.dr4pl <- function(object, ...) {
-
-  if(!inherits(object, "dr4pl")) {
-
-    stop("The object to be printed should be of the class \'dr4pl\'.")
-  }
 
   cat("Call:\n")
   print(object$call)
