@@ -8,7 +8,7 @@
 #' @return Derivative values of the mean response function.
 DerivativeF <- function(object, ...) UseMethod("DerivativeF")
 
-#' @rdname DerivateF
+#' @rdname DerivativeF
 #'
 DerivativeF.dr4pl <- function(object, theta = NULL){
   theta <- theta %theta% coef(object)

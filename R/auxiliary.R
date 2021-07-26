@@ -39,18 +39,18 @@
 #'
 #' @export
 confint.dr4pl <- function(object, parm = NULL, level = 0.95, ...) {
-
+  
   x <- object$data$Dose
   y <- object$data$Response
 
   # If parameter estimates are not provided by a user, then proceed with the
   # estimates stored in the input dr4pl object.
   parm <- parm %||% object$parameters
-  valid_dr4pl_theta(parm)
+  valid_dr4pl_param(parm)
   retheta <- ParmToLog(parm)
 
   n <- object$sample.size  # Number of observations in data
-  f <- MeanResponseLogIC50(x, retheta)
+  f <- MeanResponse(retheta, x)
 
   #Based on Saber Wiley section 5.1
   # Using 1/2H or Jacobean to Covariance matrix
@@ -288,8 +288,9 @@ print.dr4pl <- function(object, ...) {
 #'
 #' dr4pl.7 <- dr4pl(Response ~ Dose, data = sample_data_7)
 #' print(summary(dr4pl.7))
+#' @export
 print.summary.dr4pl <- function(object, ...) {
-
+  
   cat("Call:\n")
   print(object$call)
   cat("\n")
@@ -343,14 +344,11 @@ vcov.dr4pl <- function(object, ...) {
   # If the Hessian matrix is not positive definite, use
   if(!is_positive_semi_definite(C.hat)) {
 
-    Jacobian <- DerivativeFLogIC50(retheta, x)
+    Jacobian <- DerivativeF(retheta, x)
     C.hat <- t(Jacobian)%*%Jacobian
   }
 
   C.hat <- Matrix::nearPD(C.hat)$mat
-
-  n <- object$sample.size  # Number of observations in data
-  f <- MeanResponseLogIC50(x, retheta)
 
   ind.mat.inv <- TRUE  # TRUE if matrix inversion is successful, FALSE otherwise
   vcov.mat <- try(solve(C.hat), silent = TRUE)  # Inverse matrix
@@ -414,7 +412,7 @@ summary.dr4pl <- function(object, ...) {
   t.stats <- coef(object)/std.err
   ci <- confint(object)
 
-  TAB <- cbind(data.frame(Estimate = object$parameters,
+  TAB <- cbind(data.frame(Estimate = as.numeric(object$parameters),
                     StdErr = std.err), ci)
 
   res <- list(call = object$call,
