@@ -15,9 +15,9 @@ is_positive_semi_definite <- function(x, tol = 1e-08) {
     stop("argument x is not a matrix")
   if (!is.numeric(x))
     stop("argument x is not a numeric matrix")
-  if (nrow(x)!=cnol(x))
+  if (nrow(x)!=ncol(x))
     stop("argument x is not a square matrix")
-  if (sum(x==t(x)) == (nrow(x)^2))
+  if (!sum(x==t(x)) == (nrow(x)^2))
     stop("argument x is not a symmetric matrix")
   eigenvalues <- eigen(x, only.values = TRUE)$values
   n <- nrow(x)
