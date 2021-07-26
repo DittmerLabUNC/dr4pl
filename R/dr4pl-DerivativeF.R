@@ -57,38 +57,45 @@ DerivativeF.dr4pl_theta <- function(object, x) {
 
 #' @rdname DerivativeF
 DerivativeF.dr4pl_log10 <- function(object, x) {
-  x <- log10(x)
-  theta <- object
 
-  theta.1 <- theta[1]
-  theta.2 <- theta[2]
-  theta.3 <- theta[3]
-  theta.4 <- theta[4]
+  theta <- LogToParm(object)
 
-  rho <- 10^(theta.3*(x-theta.2))
+  derive.f.theta <- DerivativeF(theta, x)
+  #removing [theta[2]] and adding log(10) to make it correct
+  derive.f.theta[, 2] <- log(10)*theta[2]*derive.f.theta[,2]
 
-  derive.f.theta.1 <- 1 - 1/(1 + rho)
-  derive.f.theta.2 <- theta.3/(10^theta.2) * (theta.4 - theta.1) * rho/((1 + rho)^2)
-  derive.f.theta.3 <- -(theta.4 - theta.1) * log(10) * rho * (x - theta.2)/((1 + rho)^2)
-  derive.f.theta.4 <- 1/(1 + rho)
-
-  derive.f.theta.1[rho == Inf] <- 1
-  derive.f.theta.2[rho == Inf] <- 0
-  derive.f.theta.3[rho == Inf] <- 0
-  derive.f.theta.4[rho == Inf] <- 0
-
-  derive.f.theta.1[rho == 0] <- 0
-  derive.f.theta.2[rho == 0] <- 0
-  derive.f.theta.3[rho == 0] <- 0
-  derive.f.theta.4[rho == 0] <- 1
-
-  derive.f.theta <-
-    cbind(
-      derive.f.theta.1,
-      derive.f.theta.2,
-      derive.f.theta.3,
-      derive.f.theta.4
-    )
+  # x <- log10(x)
+  # theta <- object
+  #
+  # theta.1 <- theta[1]
+  # theta.2 <- theta[2]
+  # theta.3 <- theta[3]
+  # theta.4 <- theta[4]
+  #
+  # rho <- 10^(theta.3*(x-theta.2))
+  #
+  # derive.f.theta.1 <- 1 - 1/(1 + rho)
+  # derive.f.theta.2 <- theta.3/(10^theta.2) * (theta.4 - theta.1) * rho/((1 + rho)^2)
+  # derive.f.theta.3 <- -(theta.4 - theta.1) * log(10) * rho * (x - theta.2)/((1 + rho)^2)
+  # derive.f.theta.4 <- 1/(1 + rho)
+  #
+  # derive.f.theta.1[rho == Inf] <- 1
+  # derive.f.theta.2[rho == Inf] <- 0
+  # derive.f.theta.3[rho == Inf] <- 0
+  # derive.f.theta.4[rho == Inf] <- 0
+  #
+  # derive.f.theta.1[rho == 0] <- 0
+  # derive.f.theta.2[rho == 0] <- 0
+  # derive.f.theta.3[rho == 0] <- 0
+  # derive.f.theta.4[rho == 0] <- 1
+  #
+  # derive.f.theta <-
+  #   cbind(
+  #     derive.f.theta.1,
+  #     derive.f.theta.2,
+  #     derive.f.theta.3,
+  #     derive.f.theta.4
+  #   )
 
   # Check whether return values are appropriate
   if(anyNA(derive.f.theta))

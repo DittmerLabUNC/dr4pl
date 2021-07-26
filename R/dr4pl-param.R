@@ -11,6 +11,10 @@ new_dr4pl_theta <- function(x) new_dr4pl_param(x, type = "dr4pl_theta")
 new_dr4pl_log10 <- function(x) new_dr4pl_param(x, type = "dr4pl_log10")
 
 ParmToLog <- function(x) UseMethod('ParmToLog')
+ParmToLog.numeric <- function(x) {
+  x[2] <- log10(x[2])
+  new_dr4pl_log10(x)
+}
 ParmToLog.dr4pl_theta <- function(x){
   x[2] <- log10(x[2])
   class(x) <- replace(class(x), class(x)=="dr4pl_theta", "dr4pl_log10")
@@ -22,6 +26,10 @@ ParmToLog.dr4pl_log10 <- function(x) {
 }
 
 LogToParm <- function(x) UseMethod("LogToParm")
+LogToParm.numeric <- function(x) {
+  x[2] <- 10^(x[2])
+  new_dr4pl_theta(x)
+}
 LogToParm.dr4pl_theta <- function(x) {
   warning("called LogToParm when theta is already Parm.")
   x
