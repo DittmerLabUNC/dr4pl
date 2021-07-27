@@ -1,82 +1,4 @@
 
-#' @title Fit a 4 parameter logistic (4PL) model to dose-response data.
-#'
-#' @description Compute the approximate confidence intervals of the parameters of a
-#' 4PL model based on the asymptotic normality of least squares estimators.
-#'
-#' @name confint.dr4pl
-#'
-#' @param object An object of the dr4pl class
-#' @param parm Parameters of a 4PL model
-#' @param level Confidence level
-#' @param ... Other parameters to be passed
-#'
-#' @return A matrix of the confidence intervals in which each row represents a
-#' parameter and each column represents the lower and upper bounds of the
-#' confidence intervals of the corresponding parameters.
-#'
-#' @details This function computes the approximate confidence intervals of the
-#' true parameters of a 4PL model based on the asymptotic normality of the least
-#' squares estimators in nonlinear regression. The Hessian matrix is used to
-#' obtain the second order approximation to the sum-of-squares loss function.
-#' Please refer to Subsection 5.2.2 of Seber and Wild (1989).
-#'
-#' @examples
-#' obj.dr4pl <- dr4pl(Response ~ Dose, data = sample_data_1)  # Fit a 4PL model to data
-#'
-#' ## Use the data 'sample_data_1' to obtain confidence intervals.
-#' confint(obj.dr4pl)  # 95% confidence intervals
-#' confint(obj.dr4pl, level = 0.99)  # 99% confidence intervals
-#'
-#' theta <- FindInitialParms(x = sample_data_1$Dose, y = sample_data_1$Response)
-#'
-#' # Use the same data 'sample_data_1' but different parameter estimates to obtain
-#' # confidence intervals.
-#' confint(obj.dr4pl, parm = theta)
-#'
-#' @references
-#' \insertRef{Seber1989}{dr4pl}
-#'
-#' @export
-confint.dr4pl <- function(object, parm = NULL, level = 0.95, ...) {
-  
-  x <- object$data$Dose
-  y <- object$data$Response
-
-  # If parameter estimates are not provided by a user, then proceed with the
-  # estimates stored in the input dr4pl object.
-  parm <- parm %||% object$parameters
-  valid_dr4pl_param(parm)
-  retheta <- ParmToLog(parm)
-
-  n <- object$sample.size  # Number of observations in data
-  f <- MeanResponse(retheta, x)
-
-  #Based on Saber Wiley section 5.1
-  # Using 1/2H or Jacobean to Covariance matrix
-  # this matrix, along with the sqrt of the error sum of square
-  # can approximate the confidence intervals
-  vcov.mat <- vcov(object, parm)  # Variance-covariance matrix
-
-  ESS <- sqrt(sum((y - f)^2)/(n - 4))
-
-  q.t <- qt(1 - (1 - level)/2, df = n - 4)
-  std.err <- ESS*sqrt(diag(vcov.mat))  # Standard error
-  ci.table <- cbind(retheta - q.t*std.err, retheta + q.t*std.err)
-  ci.table[2, ] <- 10^ci.table[2, ]
-
-  colnames(ci.table) <- c(paste(100*(1 - level)/2, "%"),
-                          paste(100*(1 - (1 - level)/2), "%"))
-  if(retheta[3]<=0) {
-
-    row.names(ci.table) <- c("UpperLimit", "IC50", "Slope", "LowerLimit")
-  } else {
-
-    row.names(ci.table) <- c("UpperLimit", "EC50", "Slope", "LowerLimit")
-  }
-
-  return(ci.table)
-}
 
 #' @title Obtain coefficients of a 4PL model
 #'
@@ -290,7 +212,7 @@ print.dr4pl <- function(object, ...) {
 #' print(summary(dr4pl.7))
 #' @export
 print.summary.dr4pl <- function(object, ...) {
-  
+
   cat("Call:\n")
   print(object$call)
   cat("\n")
@@ -298,96 +220,7 @@ print.summary.dr4pl <- function(object, ...) {
   printCoefmat(object$coefficients, P.values = FALSE, has.Pvalue = FALSE)
 }
 
-#' @title Obtain the variance-covariance matrix of the parameter estimators of a
-#' 4PL model.
-#'
-#' @description This function obtains the variance-covariance matrix of the parameter
-#' estimators of a 4PL model. The variance-covariance matrix returned by this
-#' function can be used to compute the standard errors and confidence intervals
-#' for statistical inference.
-#'
-#' @name vcov.dr4pl
-#'
-#' @param object An object of the dr4pl class.
-#' @param ... Other function arguments to be passed to the default 'vcov' function.
-#'
-#' @return The variance-covariance matrix of the parameter estimators of a 4PL
-#' model whose columns are in the order of the upper asymptote, IC50, slope and lower
-#' asymptote from left to right and whose rows are in the same order.
-#'
-#' @details This function obtains the variance-covariance matrix of the parameter
-#' estimators of a 4PL model. The Hessian matrix is used to obtain the second order
-#' approximation to the sum-of-squares loss function, and then the standard errors
-#' are computed as the square roots of the half of the Hessian matrix. Please refer
-#' to Subsection 5.2.2 of Seber and Wild (1989).
-#'
-#' @examples
-#' obj.dr4pl <- dr4pl(Response ~ Dose, data = sample_data_1)  # Fit a 4PL model to data
-#' vcov(obj.dr4pl)  # Variance-covariance matrix of the parameters
-#'
-#' obj.dr4pl <- dr4pl(Response ~ Dose, data = sample_data_2)  # Fit a 4PL model to data
-#' vcov(obj.dr4pl)  # Variance-covariance matrix of the parameters
-#'
-#' @references
-#' \insertRef{Seber1989}{dr4pl}
-#'
-#' @export
-vcov.dr4pl <- function(object, ...) {
 
-  x <- object$data$Dose  # Vector of dose levels
-  y <- object$data$Response  # Vector of responses
-
-  retheta <- ParmToLog(object$parameters)
-
-  C.hat <- HessianLogIC50(retheta, x, y)/2  # Estimated variance-covariance matrix
-
-  # If the Hessian matrix is not positive definite, use
-  if(!is_positive_semi_definite(C.hat)) {
-
-    Jacobian <- DerivativeF(retheta, x)
-    C.hat <- t(Jacobian)%*%Jacobian
-  }
-
-  C.hat <- Matrix::nearPD(C.hat)$mat
-
-  ind.mat.inv <- TRUE  # TRUE if matrix inversion is successful, FALSE otherwise
-  vcov.mat <- try(solve(C.hat), silent = TRUE)  # Inverse matrix
-
-  # If matrix inversion is infeasible, proceed with the Cholesky decomposition.
-  if(inherits(vcov.mat, "try-error")) {
-
-    vcov.Chol <- try(chol(C.hat, silent = TRUE))  # Cholesky decomposition
-
-    # If the Cholesky decomposition is infeasible, use an approximated positve
-    # definite Hessian matrix to obtain the variance-covariance matrix.
-    if(inherits(vcov.Chol, "try-error")) {
-
-      ind.mat.inv <- FALSE
-      C.hat.pd <- Matrix::nearPD(C.hat)$mat/2
-      vcov.mat <- solve(C.hat.pd)
-    } else {
-
-      vcov.mat <- chol2inv(vcov.Chol)
-    }
-  }
-
-  if(!ind.mat.inv) {
-
-    print("The hessian matrix is singular, so an approximated positive definite
-          hessian matrix is used.")
-  }
-
-  colnames(vcov.mat) <- c("UpperLimit", "IC50", "Slope", "LowerLimit")
-  if(retheta[3]<=0) {
-
-    row.names(vcov.mat) <- c("UpperLimit", "IC50", "Slope", "LowerLimit")
-  } else {
-
-    row.names(vcov.mat) <- c("UpperLimit", "EC50", "Slope", "LowerLimit")
-  }
-
-  return(vcov.mat)
-}
 
 #' @title summary
 #'
@@ -406,11 +239,11 @@ vcov.dr4pl <- function(object, ...) {
 #' summary(obj.dr4pl)
 #'
 #' @export
-summary.dr4pl <- function(object, ...) {
-
-  std.err <- sqrt(diag(vcov(object)))
-  t.stats <- coef(object)/std.err
-  ci <- confint(object)
+summary.dr4pl <- function(object, theta = NULL, ...) {
+  theta <- theta %theta% coef(object)
+  std.err <- sqrt(diag(vcov(object, theta)))
+  t.stats <- theta/std.err
+  ci <- confint(object, theta)
 
   TAB <- cbind(data.frame(Estimate = as.numeric(object$parameters),
                     StdErr = std.err), ci)
@@ -421,3 +254,4 @@ summary.dr4pl <- function(object, ...) {
   class(res) <- "summary.dr4pl"
   return(res)
 }
+
