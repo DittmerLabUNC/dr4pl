@@ -92,7 +92,7 @@ gof.dr4pl <- function(object, n.signif.digit = 4) {
   # Average response values for different dose levels
   y.bar <- tapply(X = y.sorted, INDEX = x.sorted, FUN = mean)
   # Fitted response values
-  y.fitted <- MeanResponse(levels.x.sorted, object$parameters)
+  y.fitted <- MeanResponse(object$parameters, levels.x.sorted)
 
   # Numbers of observations per dose level
   n.obs.per.dose <- tapply(X = y.sorted, INDEX = x.sorted, FUN = length)
