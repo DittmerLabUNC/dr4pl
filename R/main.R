@@ -441,7 +441,7 @@ dr4plEst <- function(dose, response,
   grad <- GradientSquaredLossLogIC50
 
   tuning.barrier <- 1e-04  # Tuning parameter for the log Barrier method
-  
+
   dr4pl_cnstr <- dr4pl_constr(lowerl, upperl)
   ### When initial parameter estimates are given
   if(!anyNA(init.parm)) {
@@ -453,10 +453,8 @@ dr4plEst <- function(dose, response,
     constr.mat <- .cnstr$constr.mat
     constr.vec <- .cnstr$constr.vec
 
-    if(any(constr.mat%*%retheta.init<constr.vec)) {
+    check_feasible_constraints(retheta.init, constr.mat, constr.vec)
 
-      stop(paste("Initial parameter values are not in the interior of the feasible region.\n"))
-    }
     # Fit a 4PL model to data
     optim.dr4pl <- constrOptim(theta = retheta.init,
                                f = loss.fcn,
@@ -482,90 +480,21 @@ dr4plEst <- function(dose, response,
 
     Hill.bounds <- FindHillBounds(x, y, theta.init, use.Hessian, level)
 
-    constr.mat <- matrix(rbind(c(1, 0, 0, -1),
-                               c(0, 1, 0, 0),
+    constr.mat <- matrix(rbind(c(0, 1, 0, 0),
                                c(0, -1, 0, 0),
                                c(0, 0, 1, 0),
                                c(0, 0, -1, 0)),
-                         nrow = 5,
+                         nrow = 4,
                          ncol = 4)
-    constr.vec <- c(0, Hill.bounds$LogTheta2[1], -Hill.bounds$LogTheta2[2],
+    constr.vec <- c(Hill.bounds$LogTheta2[1], -Hill.bounds$LogTheta2[2],
                     Hill.bounds$Theta3[1], -Hill.bounds$Theta3[2])
 
-    # Impose a constraint on the slope parameter based on the function argument
-    # "trend".
-    if(trend == "decreasing") {
-
-      constr.mat <- rbind(constr.mat, matrix(c(0, 0, -1, 0), nrow = 1, ncol = 4))
-      constr.vec <- c(constr.vec, 0)
-    } else if(trend == "increasing") {
-
-      constr.mat <- rbind(constr.mat, matrix(c(0, 0, 1, 0), nrow = 1, ncol = 4))
-      constr.vec <- c(constr.vec, 0)
-    }
-    #Impose constraints on upper limit and or lower limit
-    #"upperl" and "lowerl"
-    if(!is.null(upperl)&!is.null(lowerl)){
-      if(any(upperl<lowerl)) {
-        stop("upperl must be greater than lowerl")
-      }
-    }
-    if(!is.null(upperl)){
-      if(is.numeric(upperl)&&(length(upperl)==4)) {
-        if(!is.infinite(upperl[1])){
-          constr.mat <- rbind(constr.mat, matrix(c(-1, 0, 0, 0), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, -1*upperl[1])
-        }
-        if(!is.infinite(upperl[2])){
-          constr.mat <- rbind(constr.mat, matrix(c(0, -1, 0, 0), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, -1*log10(upperl[2]))
-        }
-        if(!is.infinite(upperl[3])){
-          constr.mat <- rbind(constr.mat, matrix(c(0, 0, -1, 0), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, -1*upperl[3])
-        }
-        if(!is.infinite(upperl[4])){
-          constr.mat <- rbind(constr.mat, matrix(c(0, 0, 0, -1), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, -1*upperl[4])
-        }
-      } else {
-        stop("upperl must either be a numeric vector of length 4 or NULL")
-      }
-    }
-    if(!is.null(lowerl)){
-      if(is.numeric(lowerl)&&(length(lowerl)==4)){
-        if(!is.infinite(lowerl[1])){
-          constr.mat <- rbind(constr.mat, matrix(c(1, 0, 0, 0), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, lowerl[1])
-        }
-        if(!is.infinite(lowerl[2])){
-          constr.mat <- rbind(constr.mat, matrix(c(0, 1, 0, 0), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, log10(lowerl[2]))
-        }
-        if(!is.infinite(lowerl[3])){
-          constr.mat <- rbind(constr.mat, matrix(c(0, 0, 1, 0), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, lowerl[3])
-        }
-        if(!is.infinite(lowerl[4])){
-          constr.mat <- rbind(constr.mat, matrix(c(0, 0, 0, 1), nrow = 1, ncol = 4))
-          constr.vec <- c(constr.vec, lowerl[4])
-        }
-      } else {
-        stop("lowerl must either be a numeric vector of length 4 or NULL")
-      }
-    }
+    .cnstr <- make_dr4pl_constraints(dr4pl_cnstr, trend = trend)
+    constr.mat <- rbind(constr.mat, .cnstr$constr.mat)
+    constr.vec <- c(constr.vec, .cnstr$constr.vec)
 
 
-    if(any(constr.mat%*%retheta.init<constr.vec)) {
-
-      stop(paste("Initial parameter values are not in the interior of the feasible region.\n",
-                 "Estimated Parameters:\n",
-                 " UpperLimit: ",theta.init[1],
-                 "\n ",ifelse(theta.init[3]<=0,"IC50: ","EC50: "), theta.init[2],
-                 "\n Slope: ", theta.init[3],
-                 "\n LowerLimit: ", theta.init[4],
-                 "\nConsider setting init.parm argument to be within specified bounds of upperl, lowerl, and trend\n"))
-    }
+    check_feasible_constraints(retheta.init, constr.mat, constr.vec)
 
     # Fit the 4PL model
     optim.dr4pl <- constrOptim(theta = retheta.init,

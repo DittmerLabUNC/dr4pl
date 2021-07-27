@@ -58,9 +58,9 @@ DerivativeF.dr4pl_theta <- function(object, x) {
 #' @rdname DerivativeF
 DerivativeF.dr4pl_log10 <- function(object, x) {
 
-  theta <- LogToParm(object)
+  theta <- LogToParm.dr4pl_log10(object)
 
-  derive.f.theta <- DerivativeF(theta, x)
+  derive.f.theta <- DerivativeF.dr4pl_theta(theta, x)
   #removing [theta[2]] and adding log(10) to make it correct
   derive.f.theta[, 2] <- log(10)*theta[2]*derive.f.theta[,2]
 

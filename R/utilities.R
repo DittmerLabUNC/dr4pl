@@ -37,3 +37,68 @@ abortifnot <- function(expr, msg = NULL) {
   if(!expr)
     stop(msg, call. = F)
 }
+
+print_output <- function(x, ...) {
+  out <- capture.output(print(x, ...))
+  paste0(out, collapse = "\n")
+}
+
+check_feasible_constraints <- function(theta, mat, vec) {
+  res <- mat%*%theta<vec
+  if(any(res)) {
+    stop(
+      "Initial parameter values are not in the interior of the feasible region.\n",
+      "Estimated Parameters:\n",
+      print_output(theta),
+      "\nFailed Constraints:\n",
+      stop_constr_msg(theta, mat[res,, drop = F], vec[res]), call. = F
+    )
+  }
+}
+
+stop_constr_msg <- function(theta, mat, vec){
+  mat <- split(mat, seq_len(nrow(mat)))
+  out <- mapply(constr_error_msg, theta = list(theta), mat = mat, vec = vec)
+  paste0(out, "\n")
+}
+constr_error_msg <- function(theta, mat, vec){
+  index <- mat!=0
+  mat_vals <- mat[index]
+  mat_sign <- sign(mat_vals)
+  scalar <- ifelse(abs(mat_vals)==1, "", paste0(abs(mat_vals),"*"))
+  msg_vals <- paste0(scalar,abs(theta[index]))
+  msg_vals <- weave_signs(msg_vals, mat_sign)
+  wi <- which(index)
+  theta_msg <- paste("theta",wi, sep = "_")
+  if(any(wi==2)){
+    theta_msg[wi==2] <- paste0("log10(",theta_msg[wi==2],")")
+  }
+  theta_msg <- paste0(scalar, theta_msg)
+  theta_msg <- weave_signs(theta_msg, mat_sign)
+
+
+  paste(theta_msg, "=", msg_vals, " >= ", vec)
+
+}
+
+weave_signs <- function(x, signs) {
+  n <- length(x)
+  if(n>1){
+    x[2:n] <- paste(ifelse(signs[2:n]>=0,"+","-"), x[2:n])
+  }
+
+  x[1] <- paste0(ifelse(signs[1]>=0,"","- "), x[1])
+  paste(x ,collapse = " ")
+}
+
+# constr_error_msg(c(50000, 10, -1, 500), c(1,0,0,-1), 40)
+#
+#
+# stop_constr_msg(c(50000, 10, -1, 500), matrix(rbind(c(2, 0, 0, -1),
+#                                                       c(0, 1, 0, 0),
+#                                                       c(0, -2, 0, 0),
+#                                                       c(0, 0, 1, 0),
+#                                                       c(0, 0, -1, 0)),
+#                                                 nrow = 5,
+#                                                 ncol = 4), c(0, 40, -40, -10, 10))  %>%
+#   stop()
