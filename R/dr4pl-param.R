@@ -18,16 +18,16 @@
 #' is on the log10 scale. The default, FALSE, informs dr4pl that
 #' the value passed to the `theta_2` argument is on the linear
 #' scale. TRUE will indicate that `theta_2` has already been
-#' transformed with \link[base]{log10}. This ensures that the 
+#' transformed with \link[base]{log10}. This ensures that the
 #' parameters are handled properly later on.
-#' @details 
-#' The function `dr4pl_theta` is a constructor function for the 
-#' end user. While the default values for `theta_1`, `theta_2`, 
+#' @details
+#' The function `dr4pl_theta` is a constructor function for the
+#' end user. While the default values for `theta_1`, `theta_2`,
 #' `theta_3`, `theta_4` are `NA`, certain functions of
 #' `dr4pl` will not allow `NA` values. When `dr4pl_theta` is
 #' used with the `init.parm` argument of [dr4pl], then
 #' values with `NA` will be estimated, and those specified,
-#' will be set as the initial parameter prior to optimization. 
+#' will be set as the initial parameter prior to optimization.
 #' If `dr4pl_theta` is the object of S3 dispatch, then
 #' no NA values are allowed. However if the object if
 #' dispatch is a `dr4pl` object, and `dr4pl_theta` is passed
@@ -79,24 +79,28 @@ LogToParm.dr4pl_log10 <- function(x) {
 }
 
 name_param <- function(theta) UseMethod('name_param')
-name_param.dr4pl_theta <- function(theta) {
-  if(is.na(theta[3])||theta[3]<=0) {
-    names(theta) <- c("UpperLimit", "IC50", "Slope", "LowerLimit")
-  } else {
-    names(theta) <- c("UpperLimit", "EC50", "Slope", "LowerLimit")
-  }
+name_param.dr4pl_param <- function(theta) {
+  names(theta) <- param_names(theta)
   theta
 }
-name_param.numeric <- name_param.dr4pl_theta
-name_param.dr4pl_log10 <- function(theta) {
-  if(is.na(theta[3])||theta[3]<=0) {
-    names(theta) <- c("UpperLimit", "Log(IC50)", "Slope", "LowerLimit")
-  } else {
-    names(theta) <- c("UpperLimit", "Log(EC50)", "Slope", "LowerLimit")
-  }
-  theta
-}
+name_param.numeric <- name_param.dr4pl_param
 
+param_names <- function(theta) UseMethod('param_names')
+param_names.dr4pl_theta <- function(theta) {
+  if(is.na(theta[3])||theta[3]<=0) {
+    c("UpperLimit", "IC50", "Slope", "LowerLimit")
+  } else {
+    c("UpperLimit", "EC50", "Slope", "LowerLimit")
+  }
+}
+param_names.numeric <- param_names.dr4pl_theta
+param_names.dr4pl_log10 <- function(theta) {
+  if(is.na(theta[3])||theta[3]<=0) {
+    c("UpperLimit", "Log(IC50)", "Slope", "LowerLimit")
+  } else {
+    c("UpperLimit", "Log(EC50)", "Slope", "LowerLimit")
+  }
+}
 
 #' @export
 print.dr4pl_param <- function(x){
@@ -142,6 +146,6 @@ valid_dr4pl_param.dr4pl_theta <- function(theta, allow.NA = FALSE) {
       "dr4pl theta_2 should be greater than 0"
     )
   }
-  
+
 }
 
