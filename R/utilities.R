@@ -64,17 +64,17 @@ stop_constr_msg <- function(theta, mat, vec){
 constr_error_msg <- function(theta, mat, vec){
   index <- mat!=0
   mat_vals <- mat[index]
-  mat_sign <- sign(mat_vals)
+  signs <- sign(mat_vals)*sign(theta[index])
   scalar <- ifelse(abs(mat_vals)==1, "", paste0(abs(mat_vals),"*"))
   msg_vals <- paste0(scalar,abs(theta[index]))
-  msg_vals <- weave_signs(msg_vals, mat_sign)
+  msg_vals <- weave_signs(msg_vals, signs)
   wi <- which(index)
   theta_msg <- paste("theta",wi, sep = "_")
   if(any(wi==2)){
     theta_msg[wi==2] <- paste0("log10(",theta_msg[wi==2],")")
   }
   theta_msg <- paste0(scalar, theta_msg)
-  theta_msg <- weave_signs(theta_msg, mat_sign)
+  theta_msg <- weave_signs(theta_msg, sign(mat_vals))
 
 
   paste(theta_msg, "=", msg_vals, " >= ", vec)
