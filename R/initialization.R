@@ -156,14 +156,14 @@ FindLogisticGrids <- function(x, y, retheta.init, use.Hessian = FALSE) {
   ## When the Hessian matrix is used.
   if(use.Hessian) {
 
-    Hessian <- HessianLogIC50(retheta.init, x, y)
+    Hessian <- Hessian(retheta.init, x, y)
 
     # Obtain a positie definite approximation of the Hessian matrix
     C.hat <- Matrix::nearPD(Hessian)$mat/2
     ## When the gradient vector is used.
   } else {
 
-    deriv <- DerivativeFLogIC50(retheta.init, x)
+    deriv <- DerivativeF(retheta.init, x)
 
     C.hat <- t(deriv)%*%deriv
   }
@@ -300,8 +300,7 @@ FindInitialParms <- function(x, y,
     ## Obtain initial parameter estimates using the logistic method
     theta.Hill <- Logistic(x, y, y.max, y.min)
 
-    retheta.Hill <- theta.Hill
-    retheta.Hill[2] <- log10(theta.Hill[2])
+    retheta.Hill <- ParmToLog(theta.Hill)
 
     ## Obtain the logistic grids on the upper and lower asymptote parameters
     logistic.grids <- FindLogisticGrids(x, y, retheta.Hill)
@@ -473,8 +472,11 @@ Logistic <- function(x, y, theta.1, theta.4) {
   coef.Hill <- lm.Hill$coefficients
   theta.3 <- coef.Hill[2]
   theta.2 <- exp(-coef.Hill[1]/coef.Hill[2])
-
-  theta.init <- new_dr4pl_theta(c(theta.1, theta.2, theta.3, theta.4))
+  theta <- c(theta.1,theta.2,theta.3,theta.4)
+  if(anyNA(theta)) {
+    return(NULL)
+  }
+  theta.init <- new_dr4pl_theta(theta)
 
   return(theta.init)
 }
