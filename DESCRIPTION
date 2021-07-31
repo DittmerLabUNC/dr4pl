@@ -20,12 +20,14 @@ Imports:
     ggplot2,
     Matrix,
     tensor,
-    Rdpack
+    Rdpack,
+    generics
 Suggests: 
     drc,
     devtools,
     roxygen2,
     testthat,
     knitr,
-    rmarkdown
+    rmarkdown,
+    tibble
 VignetteBuilder: knitr
