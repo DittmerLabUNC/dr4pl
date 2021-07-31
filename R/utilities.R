@@ -102,3 +102,25 @@ weave_signs <- function(x, signs) {
 #                                                 nrow = 5,
 #                                                 ncol = 4), c(0, 40, -40, -10, 10))  %>%
 #   stop()
+
+#' @title P_hat
+#' @param obj a dr4pl object
+#' @export
+P_hat <- function(obj, log10 = T) {
+  parm <- if(log10) ParmToLog(coef(obj)) else LogToParm(coef(obj))
+  print(parm)
+  F. <- DerivativeF(parm, obj$data$Dose)
+  F. %*% MASS::ginv(t(F.)%*%F.) %*% t(F.)
+  # C_hat <- vcov.dr4pl(obj, coef(obj), use.Hessian = F)
+  # F.%*%C_hat%*%t(F.)
+}
+
+#' @title dr4pl-cooks.distance
+#' @param model a dr4pl object
+#' @export
+cooks.distance.dr4pl <- function(model, ...) {
+  hatVal <- diag(P_hat(model))
+  resid <- residuals(model)
+  mse <- sum((resid^2)^2)/(model$sample.size - 4)
+  (residuals(model)^2) * (hatVal/((1-hatVal)^2)/(4 * mse))
+}

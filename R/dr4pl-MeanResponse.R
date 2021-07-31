@@ -6,10 +6,9 @@
 #'
 #' @param dr4pl dr4pl object
 #' @param theta Parameters of the 4PL model.
-#' @param z domain values for 4PL model. z
-#'  is a convention to represent z(x) = 10^x,
-#'  where x is the dose level and z is the
-#'  real value.
+#' @param x domain values for 4PL model. Values
+#' should always be passed to this function on the
+#' linear space.
 #'
 #' @return Predicted response values.
 #'
@@ -28,20 +27,20 @@ MeanResponse.dr4pl <- function(dr4pl, theta = NULL) {
 #' @rdname MeanResponse
 #'
 #' @export
-MeanResponse.numeric <- function(theta, z) {
+MeanResponse.numeric <- function(theta, x) {
   theta <- new_dr4pl_theta(theta)
-  f <- theta[1] + (theta[4] - theta[1])/(1 + (z/theta[2])^theta[3])
+  f <- theta[1] + (theta[4] - theta[1])/(1 + (x/theta[2])^theta[3])
 
   return(f)
 }
 #' @rdname MeanResponse
 #'
 #' @export
-MeanResponse.dr4pl_theta <- function(theta, z) {
-  #z representing z(x) = 10^x,
-  #where x is dose level
-  #and z is dose value
-  f <- theta[1] + (theta[4] - theta[1])/(1 + (z/theta[2])^theta[3])
+MeanResponse.dr4pl_theta <- function(theta, x) {
+  #x is always passed in linear space,
+  #this function requires the linear form
+  # of x to calculate the correct mean response
+  f <- theta[1] + (theta[4] - theta[1])/(1 + (x/theta[2])^theta[3])
 
   return(f)
 }
@@ -49,12 +48,12 @@ MeanResponse.dr4pl_theta <- function(theta, z) {
 #' @rdname MeanResponse
 #'
 #' @export
-MeanResponse.dr4pl_log10 <- function(theta, z) {
-  #x representing z(x) = 10^x
-  #where x is dose level
-  #and z is dose value
+MeanResponse.dr4pl_log10 <- function(theta, x) {
+  #x is always passed in linear space
+  #this function requires the log10 form
+  # of x to calculate the correct mean response
   f <- theta[1] + (theta[4] - theta[1])/
-    (1 + 10^(theta[3]*(log10(z) - theta[2])))
+    (1 + 10^(theta[3]*(log10(x) - theta[2])))
 
   return(f)
 }
