@@ -64,17 +64,17 @@ stop_constr_msg <- function(theta, mat, vec){
 constr_error_msg <- function(theta, mat, vec){
   index <- mat!=0
   mat_vals <- mat[index]
-  mat_sign <- sign(mat_vals)
+  signs <- sign(mat_vals)*sign(theta[index])
   scalar <- ifelse(abs(mat_vals)==1, "", paste0(abs(mat_vals),"*"))
   msg_vals <- paste0(scalar,abs(theta[index]))
-  msg_vals <- weave_signs(msg_vals, mat_sign)
+  msg_vals <- weave_signs(msg_vals, signs)
   wi <- which(index)
   theta_msg <- paste("theta",wi, sep = "_")
   if(any(wi==2)){
     theta_msg[wi==2] <- paste0("log10(",theta_msg[wi==2],")")
   }
   theta_msg <- paste0(scalar, theta_msg)
-  theta_msg <- weave_signs(theta_msg, mat_sign)
+  theta_msg <- weave_signs(theta_msg, sign(mat_vals))
 
 
   paste(theta_msg, "=", msg_vals, " >= ", vec)
@@ -102,3 +102,25 @@ weave_signs <- function(x, signs) {
 #                                                 nrow = 5,
 #                                                 ncol = 4), c(0, 40, -40, -10, 10))  %>%
 #   stop()
+
+#' @title P_hat
+#' @param obj a dr4pl object
+#' @export
+P_hat <- function(obj, log10 = T) {
+  parm <- if(log10) ParmToLog(coef(obj)) else LogToParm(coef(obj))
+  print(parm)
+  F. <- DerivativeF(parm, obj$data$Dose)
+  F. %*% MASS::ginv(t(F.)%*%F.) %*% t(F.)
+  # C_hat <- vcov.dr4pl(obj, coef(obj), use.Hessian = F)
+  # F.%*%C_hat%*%t(F.)
+}
+
+#' @title dr4pl-cooks.distance
+#' @param model a dr4pl object
+#' @export
+cooks.distance.dr4pl <- function(model, ...) {
+  hatVal <- diag(P_hat(model))
+  resid <- residuals(model)
+  mse <- sum((resid^2)^2)/(model$sample.size - 4)
+  (residuals(model)^2) * (hatVal/((1-hatVal)^2)/(4 * mse))
+}

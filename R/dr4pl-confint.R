@@ -50,7 +50,7 @@ confint.dr4pl <- function(object, theta = ParmToLog(coef(object)), level = 0.95,
 
 calc_confint <- function(object, x, y, n, p = 4, level = 0.95, ...) UseMethod('calc_confint')
 
-calc_confint.dr4pl_theta <- function(object, x, y, n, p = 4, level = 0.95, ...) {
+calc_confint.dr4pl_param <- function(object, x, y, n, p = 4, level = 0.95, ...) {
   #Based on Saber Wiley section 5.1
   # Using 1/2H or Jacobean to Covariance matrix
   # this matrix, along with the sqrt of the error sum of square
@@ -71,22 +71,6 @@ calc_confint.dr4pl_theta <- function(object, x, y, n, p = 4, level = 0.95, ...) 
 
 }
 
-calc_confint.dr4pl_log10 <- function(object, x, y, n, p=4, level = 0.95, ...){
-  #Based on Saber Wiley section 5.1
-  # Using 1/2H or Jacobean to Covariance matrix
-  # this matrix, along with the sqrt of the error sum of square
-  # can approximate the confidence intervals
-  vcov.mat <- vcov(object, x, y, ...)
 
-  ESS <- sqrt(sum(residuals(object, x, y)^2)/(n-p))
-  q.t <- qt(1 - (1 - level)/2, df = n - 4)
-  std.err <- ESS*sqrt(diag(vcov.mat))  # Standard error
-  ci.table <- cbind(object - q.t*std.err, object + q.t*std.err)
 
-  colnames(ci.table) <- c(paste(100*(1 - level)/2, "%"),
-                          paste(100*(1 - (1 - level)/2), "%"))
 
-  row.names(ci.table) <- param_names(object)
-
-  return(ci.table)
-}

@@ -55,6 +55,15 @@ new_dr4pl_param <- function(x, type = NA, allow.NA = F) {
 new_dr4pl_theta <- function(x) new_dr4pl_param(x, type = "dr4pl_theta")
 new_dr4pl_log10 <- function(x) new_dr4pl_param(x, type = "dr4pl_log10")
 
+as_dr4pl_param <- function(x) UseMethod("as_dr4pl_param")
+as_dr4pl_param.numeric <- function(x) {
+  warning('Numeric object is being coerced to "dr4pl_param" object.',
+          '`theta_2` is assumed to be in linear space. Please use',
+          ' `dr4pl_theta()` to construct the theta parameter.')
+  new_dr4pl_param(x, type = "dr4pl_theta", allow.NA = T)
+}
+as_dr4pl_param.dr4pl_param <- function(x) x
+
 ParmToLog <- function(x) UseMethod('ParmToLog')
 ParmToLog.dr4pl_theta <- function(x){
   x[2] <- log10(x[2])
@@ -84,16 +93,15 @@ name_param.dr4pl_param <- function(theta) {
   theta
 }
 name_param.numeric <- name_param.dr4pl_param
-
 param_names <- function(theta) UseMethod('param_names')
-param_names.dr4pl_theta <- function(theta) {
+param_names.dr4pl_param <- function(theta) {
   if(is.na(theta[3])||theta[3]<=0) {
     c("UpperLimit", "IC50", "Slope", "LowerLimit")
   } else {
     c("UpperLimit", "EC50", "Slope", "LowerLimit")
   }
 }
-param_names.numeric <- param_names.dr4pl_theta
+param_names.numeric <- param_names.dr4pl_param
 param_names.dr4pl_log10 <- function(theta) {
   if(is.na(theta[3])||theta[3]<=0) {
     c("UpperLimit", "Log(IC50)", "Slope", "LowerLimit")
@@ -143,7 +151,7 @@ valid_dr4pl_param.dr4pl_theta <- function(theta, allow.NA = FALSE) {
   if (!is.na(theta[2])) {
     abortifnot(
       theta[2]>0,
-      "dr4pl theta_2 should be greater than 0"
+      paste0("dr4pl theta_2 was assigned ", signif(theta[2], 3), ". dr4pl theta_2 should be greater than 0.")
     )
   }
 

@@ -434,7 +434,7 @@ dr4plEst <- function(dose, response,
   x <- dose  # Vector of dose values
   y <- response  # Vector of responses
   n <- length(x)  # Number of observations
-
+  init.parm <- as_dr4pl_param(init.parm)
   # Choose the loss function depending on the robust estimation method
   loss.fcn <- ErrFcn(method.robust)
   # Currently only the gradient function for the squared loss is implemented
@@ -446,7 +446,6 @@ dr4plEst <- function(dose, response,
   ### When initial parameter estimates are given
   if(!anyNA(init.parm)) {
 
-    init.parm <- new_dr4pl_theta(init.parm)
     retheta.init <- ParmToLog(init.parm)
 
     .cnstr <- make_dr4pl_constraints(dr4pl_cnstr, trend = trend)
