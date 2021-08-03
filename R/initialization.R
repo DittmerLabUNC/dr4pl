@@ -112,6 +112,7 @@ FindHillBounds <- function(x, y, theta,
 
   Hill.bounds <- data.frame(LogTheta2 = bounds.retheta.2,
                             Theta3 = bounds.retheta.3)
+  class(Hill.bounds) <- c("dr4pl_hill", class(Hill.bounds))
   return(Hill.bounds)
 }
 

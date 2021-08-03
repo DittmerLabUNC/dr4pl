@@ -4,6 +4,7 @@
 is_named <- function(x) !is.null(attr(x, 'names'))
 
 replace_theta <- function(x, replace) {
+  repl_nm <- deparse(substitute(replace))
   if (is_named(x) && is_named(replace)){
     x_nms <- names(x)
     r_nms <- names(replace)
@@ -19,40 +20,45 @@ replace_theta <- function(x, replace) {
     return(replace(x, x_nms %in% r_nms, replace[r_nms %in% x_nms]))
   } else if (length(replace)==4) {
     return(replace)
+  } else if (!is.null(replace)){
+    warning(paste0(repl_nm, " is niether length 4 or named. Using defaults inplace of ", repl_nm,".\n"), call. = F)
   }
   return(x)
 }
 
-dr4pl_constr_ptype <- function(value = NA_real_) {
+dr4pl_theta_limits_ptype <- function(value = NA_real_) {
   structure(c(theta_1 = value,
               theta_2 = value,
               theta_3 = value,
               theta_4 = value))
 }
 
-dr4pl_constr <- function(lowerl = NULL, upperl = NULL) {
+dr4pl_theta_limits <- function(lowerl = NULL, upperl = NULL) {
   
   structure(
     list(
-      upperl = replace_theta(dr4pl_constr_ptype(Inf), upperl),
-      lowerl = replace_theta(dr4pl_constr_ptype(-Inf), lowerl)
+      upperl = replace_theta(dr4pl_theta_limits_ptype(Inf), upperl),
+      lowerl = replace_theta(dr4pl_theta_limits_ptype(-Inf), lowerl)
     ),
-    class = "dr4pl_constraints"
+    class = "dr4pl_theta_limits"
   )
 }
 
-print.dr4pl_constraints <- function(x, ...){
+print.dr4pl_theta_limits <- function(x, ...){
   out <- data.frame(lowerl = x$lowerl,
                     upperl = x$upperl)
+  print(out)
 }
 
+mold_constr <- function(object, ...) UseMethod("mold_constr")
 
-make_dr4pl_constraints <- function(constr, trend = "auto") {
+mold_constr.dr4pl_theta_limits <- function(object, trend = "auto") {
   
   constr.mat <- matrix(c(1, 0, 0, -1), nrow = 1, ncol = 4)
   constr.vec <- 0
-  upperl <- constr$upperl
-  lowerl <- constr$lowerl
+  constr.type <- ""
+  upperl <- object$upperl
+  lowerl <- object$lowerl
   # Impose a constraint on the slope parameter based on the function argument
   # "trend".
   if(trend == "decreasing") {
@@ -69,46 +75,111 @@ make_dr4pl_constraints <- function(constr, trend = "auto") {
   #"upperl" and "lowerl"
   if(any(upperl<lowerl)) {
     stop("upperl must be greater than lowerl\n",
-         paste(capture.output(print(const[upperl<lowerl,])), collapse = "\n"))
+         print_output(const[upperl<lowerl,]))
   }
   if(!is.infinite(upperl[1])){
     constr.mat <- rbind(constr.mat, matrix(c(-1, 0, 0, 0), nrow = 1, ncol = 4))
     constr.vec <- c(constr.vec, -1*upperl[1])
+    constr.type <- c(constr.type, "upperl")
   }
   if(!is.infinite(upperl[2])){
     constr.mat <- rbind(constr.mat, matrix(c(0, -1, 0, 0), nrow = 1, ncol = 4))
     constr.vec <- c(constr.vec, -1*log10(upperl[2]))
+    constr.type <- c(constr.type, "upperl")
   }
   if(!is.infinite(upperl[3])){
     constr.mat <- rbind(constr.mat, matrix(c(0, 0, -1, 0), nrow = 1, ncol = 4))
     constr.vec <- c(constr.vec, -1*upperl[3])
+    constr.type <- c(constr.type, "upperl")
   }
   if(!is.infinite(upperl[4])){
     constr.mat <- rbind(constr.mat, matrix(c(0, 0, 0, -1), nrow = 1, ncol = 4))
     constr.vec <- c(constr.vec, -1*upperl[4])
+    constr.type <- c(constr.type, "upperl")
   }
   
   if(!is.infinite(lowerl[1])){
     constr.mat <- rbind(constr.mat, matrix(c(1, 0, 0, 0), nrow = 1, ncol = 4))
     constr.vec <- c(constr.vec, lowerl[1])
+    constr.type <- c(constr.type, "lowerl")
   }
   if(!is.infinite(lowerl[2])){
     constr.mat <- rbind(constr.mat, matrix(c(0, 1, 0, 0), nrow = 1, ncol = 4))
     constr.vec <- c(constr.vec, log10(lowerl[2]))
+    constr.type <- c(constr.type, "lowerl")
   }
   if(!is.infinite(lowerl[3])){
     constr.mat <- rbind(constr.mat, matrix(c(0, 0, 1, 0), nrow = 1, ncol = 4))
     constr.vec <- c(constr.vec, lowerl[3])
+    constr.type <- c(constr.type, "lowerl")
   }
   if(!is.infinite(lowerl[4])){
     constr.mat <- rbind(constr.mat, matrix(c(0, 0, 0, 1), nrow = 1, ncol = 4))
     constr.vec <- c(constr.vec, lowerl[4])
+    constr.type <- c(constr.type, "lowerl")
   }
   
-  res <- list(
-    constr.mat = constr.mat,
-    constr.vec = constr.vec
-  )
+  res <- structure(list(
+    mat = constr.mat,
+    vec = constr.vec,
+    type = constr.type
+  ), class = "dr4pl_cnstr")
   return(res)
- 
 }
+
+mold_constr.dr4pl_hill <- function(object) {
+  constr.mat <- matrix(rbind(c(0, 1, 0, 0),
+                             c(0, -1, 0, 0),
+                             c(0, 0, 1, 0),
+                             c(0, 0, -1, 0)),
+                       nrow = 4,
+                       ncol = 4)
+  constr.vec <- c(object$LogTheta2[1], -object$LogTheta2[2],
+                  object$Theta3[1], -object$Theta3[2])
+  constr.type <- rep("hill", 4)
+  res <- structure(list(
+    mat = constr.mat,
+    vec = constr.vec,
+    type = constr.type
+  ), class = "dr4pl_cnstr")
+  return(res)
+}
+
+dr4pl_cnstr <- function(mat = matrix(numeric(), ncol = 4),
+                        vec = numeric(),
+                        type = character()) {
+  structure(
+    list(
+      mat = mat,
+      vec = vec,
+      type = type
+    ),
+    class = "dr4pl_cnstr"
+  )
+}
+
+add_dr4pl_cnstr <- function(object = dr4pl_cnstr(), add, ...) {
+  abortifnot(inherits(object, "dr4pl_cnstr"))
+  add <- mold_constr(add, ...)
+  structure(
+    list(
+      mat = rbind(object$mat, add$mat),
+      vec = c(object$vec, add$vec),
+      type = c(object$type, add$type)
+    ),
+    class = "dr4pl_cnstr"
+  )
+}
+
+`[.dr4pl_cnstr` <- function(x, i) {
+  structure(
+    list(
+      mat = x$mat[i,, drop = F],
+      vec = x$vec[i],
+      type = x$type[i]
+    ),
+    class = "dr4pl_cnstr"
+  )
+  
+}
+

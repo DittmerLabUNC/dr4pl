@@ -41,6 +41,7 @@ vcov.dr4pl <- function(object, theta = ParmToLog(coef(object)), use.Hessian = T)
 
   x <- object$data$Dose  # Vector of dose levels
   y <- object$data$Response  # Vector of responses
+  valid_dr4pl_param(theta)
   vcov.dr4pl_param(theta, x, y, use.Hessian = use.Hessian)
 }
 

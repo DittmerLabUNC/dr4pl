@@ -442,15 +442,15 @@ dr4plEst <- function(dose, response,
 
   tuning.barrier <- 1e-04  # Tuning parameter for the log Barrier method
 
-  dr4pl_cnstr <- dr4pl_constr(lowerl, upperl)
+  dr4pl_theta_lim <- dr4pl_theta_limits(lowerl, upperl)
   ### When initial parameter estimates are given
   if(!anyNA(init.parm)) {
 
     retheta.init <- ParmToLog(init.parm)
 
-    .cnstr <- make_dr4pl_constraints(dr4pl_cnstr, trend = trend)
-    constr.mat <- .cnstr$constr.mat
-    constr.vec <- .cnstr$constr.vec
+    cnstr <- add_dr4pl_cnstr(add = dr4pl_theta_lim, trend = trend)
+    constr.mat <- cnstr$mat
+    constr.vec <- cnstr$vec
 
     check_feasible_constraints(retheta.init, constr.mat, constr.vec)
 
@@ -479,18 +479,11 @@ dr4plEst <- function(dose, response,
 
     Hill.bounds <- FindHillBounds(x, y, theta.init, use.Hessian, level)
 
-    constr.mat <- matrix(rbind(c(0, 1, 0, 0),
-                               c(0, -1, 0, 0),
-                               c(0, 0, 1, 0),
-                               c(0, 0, -1, 0)),
-                         nrow = 4,
-                         ncol = 4)
-    constr.vec <- c(Hill.bounds$LogTheta2[1], -Hill.bounds$LogTheta2[2],
-                    Hill.bounds$Theta3[1], -Hill.bounds$Theta3[2])
+    cnstr <- add_dr4pl_cnstr(add = Hill.bounds)
+    cnstr <- add_dr4pl_cnstr(cnstr, dr4pl_theta_lim)
 
-    .cnstr <- make_dr4pl_constraints(dr4pl_cnstr, trend = trend)
-    constr.mat <- rbind(constr.mat, .cnstr$constr.mat)
-    constr.vec <- c(constr.vec, .cnstr$constr.vec)
+    constr.mat <- cnstr$mat
+    constr.vec <- cnstr$vec
 
 
     check_feasible_constraints(retheta.init, constr.mat, constr.vec)
@@ -515,7 +508,7 @@ dr4plEst <- function(dose, response,
   }
 
   ### If the Hill bounds are hit.
-  if(any(abs(constr.mat%*%retheta - constr.vec)<tuning.barrier)) {
+  if(any(abs(cnstr[!cnstr$type %in% c("upperl","lowerl")]$mat%*%retheta - cnstr[!cnstr$type %in% c("upperl","lowerl")]$vec)<tuning.barrier)) {
 
     convergence <- FALSE
   }

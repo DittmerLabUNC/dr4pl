@@ -12,21 +12,20 @@ MeanResponse(...)
 
 \method{MeanResponse}{dr4pl}(dr4pl, theta = NULL)
 
-\method{MeanResponse}{numeric}(theta, z)
+\method{MeanResponse}{numeric}(theta, x)
 
-\method{MeanResponse}{dr4pl_theta}(theta, z)
+\method{MeanResponse}{dr4pl_theta}(theta, x)
 
-\method{MeanResponse}{dr4pl_log10}(theta, z)
+\method{MeanResponse}{dr4pl_log10}(theta, x)
 }
 \arguments{
 \item{dr4pl}{dr4pl object}
 
 \item{theta}{Parameters of the 4PL model.}
 
-\item{z}{domain values for 4PL model. z
-is a convention to represent z(x) = 10^x,
-where x is the dose level and z is the
-real value.}
+\item{x}{domain values for 4PL model. Values
+should always be passed to this function on the
+linear space.}
 }
 \value{
 Predicted response values.
