@@ -77,7 +77,7 @@ ErrFcn <- function(method.robust) {
 
   loss.fcn <- c()
 
-  if(method.robust=="squared") {
+  if(is.null(method.robust)||method.robust=="squared") {
     loss.fcn <- SquaredLoss
   } else if(method.robust == "absolute") {
     loss.fcn <- AbsoluteLoss

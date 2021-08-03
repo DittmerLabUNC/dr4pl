@@ -151,7 +151,7 @@ valid_dr4pl_param.dr4pl_theta <- function(theta, allow.NA = FALSE) {
   if (!is.na(theta[2])) {
     abortifnot(
       theta[2]>0,
-      "dr4pl theta_2 should be greater than 0"
+      paste0("dr4pl theta_2 was assigned ", signif(theta[2], 3), ". dr4pl theta_2 should be greater than 0.")
     )
   }
 
