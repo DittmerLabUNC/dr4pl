@@ -239,10 +239,10 @@ print.summary.dr4pl <- function(object, ...) {
 #' summary(obj.dr4pl)
 #'
 #' @export
-summary.dr4pl <- function(object, theta = ParmToLog(coef(object)), ...) {
+summary.dr4pl <- function(object, theta = NULL, ...) {
   
-  valid_dr4pl_param(theta)
-  cal <- calculate(object, theta)
+  theta <- theta %theta% ParmToLog(coef(object))
+  cal <- calculate(object, theta, ...)
   TAB <- cbind(
     data.frame(Estimate = as.numeric(cal$est),
                StdErr = as.numeric(cal$std.err)),

@@ -9,7 +9,8 @@ FindInitialParms(
   y,
   trend = "auto",
   method.init = "Mead",
-  method.robust = "squared"
+  method.robust = "squared",
+  theta.init = dr4pl_theta()
 )
 }
 \arguments{

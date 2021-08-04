@@ -278,6 +278,8 @@ dr4pl.default <- function(dose,
 
     stop("The type of the \"trend\" parameter should be one of \"auto\", \"decreasing\" and \"increasing\".")
   }
+  
+  init.parm <- as_dr4pl_param(init.parm, allow.NA = T)
 
   # Fit a 4PL model
   obj <- dr4plEst(dose = dose,
@@ -434,7 +436,7 @@ dr4plEst <- function(dose, response,
   x <- dose  # Vector of dose values
   y <- response  # Vector of responses
   n <- length(x)  # Number of observations
-  init.parm <- as_dr4pl_param(init.parm)
+  init.parm <- as_dr4pl_param(init.parm, allow.NA = T)
   # Choose the loss function depending on the robust estimation method
   loss.fcn <- ErrFcn(method.robust)
   # Currently only the gradient function for the squared loss is implemented
@@ -474,7 +476,7 @@ dr4plEst <- function(dose, response,
   } else {
 
     ## Obtain initial parameter estimates.
-    theta.init <- FindInitialParms(x, y, trend, method.init, method.robust)
+    theta.init <- FindInitialParms(x, y, trend, method.init, method.robust, init.parm)
     retheta.init <- ParmToLog(theta.init)
 
     Hill.bounds <- FindHillBounds(x, y, theta.init, use.Hessian, level)

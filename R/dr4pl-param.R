@@ -87,21 +87,43 @@ new_dr4pl_param <- function(x, type = NA, allow.NA = F) {
   name_param(x)
 }
 
+
+
 new_dr4pl_theta <- function(x) new_dr4pl_param(x, type = "dr4pl_theta")
 new_dr4pl_log10 <- function(x) new_dr4pl_param(x, type = "dr4pl_log10")
 
-as_dr4pl_param <- function(x) UseMethod("as_dr4pl_param")
-as_dr4pl_param.numeric <- function(x) {
-  warning('Numeric object is being coerced to "dr4pl_param" object.',
+as_dr4pl_param <- function(x, ...) UseMethod("as_dr4pl_param")
+as_dr4pl_param.numeric <- function(x, allow.NA = F, ...) {
+  warning('A numeric object is being coerced to "dr4pl_param" object.',
           '`theta_2` is assumed to be in linear space. Please use',
-          ' `dr4pl_theta()` to construct the theta parameter.')
-  new_dr4pl_param(x, type = "dr4pl_theta", allow.NA = T)
+          ' `dr4pl_theta()` to construct the theta parameter.', call. = F)
+  #x <- replace_theta(reference, x)
+  new_dr4pl_param(x, type = "dr4pl_theta", allow.NA = allow.NA)
 }
-as_dr4pl_param.dr4pl_param <- function(x) x
+as_dr4pl_param.dr4pl_param <- function(x, ...) x
+
+
+# as_dr4pl_theta <- function(x, ...) UseMethod("as_dr4pl_theta")
+# as_dr4pl_theta.numeric <- function(x, reference = dr4pl_theta(), allow.NA = F, ...) {
+#   warning('A numeric object is being coerced to "dr4pl_param" object.',
+#           '`theta_2` is assumed to be in linear space. Please use',
+#           ' `dr4pl_theta()` to construct the theta parameter.', call. = F)
+#   x <- replace_theta(reference, x)
+#   new_dr4pl_param(x, type = "dr4pl_theta", allow.NA = allow.NA)
+# }
+# as_dr4pl_theta.dr4pl_theta  <- function(x, reference = dr4pl_theta(), allow.NA = F, ...) {
+#   x <- replace_theta(reference, x)
+#   new_dr4pl_param(x, type = "dr4pl_theta", allow.NA = allow.NA)
+# }
+# as_dr4pl_theta.dr4pl_log10 <- function(x, reference = dr4pl_theta(), allow.NA = F, ...) {
+#   x <- replace_theta(reference, LogToParm(x))
+#   new_dr4pl_param(x, type = "dr4pl_theta", allow.NA = allow.NA)
+# }
 
 name_param <- function(theta) UseMethod('name_param')
 name_param.dr4pl_param <- function(theta) {
-  names(theta) <- param_names(theta)
+  names(theta) <- c("theta_1","theta_2","theta_3","theta_4")
+  param_info(theta) <- param_names(theta)
   theta
 }
 name_param.numeric <- name_param.dr4pl_param
@@ -122,11 +144,20 @@ param_names.dr4pl_log10 <- function(theta) {
   }
 }
 
+param_info <- function(theta) {
+  attr(theta, "param_info")
+}
+
+`param_info<-` <- function(theta, value){
+  attr(theta, "param_info") <- value
+  theta
+}
+
 #' @export
 print.dr4pl_param <- function(x){
   txt <- mapply(FUN = function(nam, val){
     format(c(nam, as.character(val)), justify = "right")
-  }, nam = names(x), val = x)
+  }, nam = param_info(x), val = x)
   txt <- apply(txt, 1,paste, collapse = "\t")
   txt <- paste(txt, collapse = "\n")
   cat(txt, "\n")

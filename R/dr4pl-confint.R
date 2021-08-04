@@ -38,11 +38,11 @@
 #' \insertRef{Seber1989}{dr4pl}
 #'
 #' @export
-confint.dr4pl <- function(object, theta = ParmToLog(coef(object)), level = 0.95, ...) {
-
+confint.dr4pl <- function(object, theta = NULL, level = 0.95, ...) {
+  
+  theta <- theta %theta% ParmToLog(coef(object))
   x <- object$data$Dose
   y <- object$data$Response
-  valid_dr4pl_param(theta)
   calculate(theta, x, y, level = level, n = object$sample.size, ...)$ci.table
 }
 

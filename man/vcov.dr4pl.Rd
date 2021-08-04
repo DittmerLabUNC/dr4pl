@@ -6,7 +6,7 @@
 \title{Obtain the variance-covariance matrix of the parameter estimators of a
 4PL model.}
 \usage{
-\method{vcov}{dr4pl}(object, theta = ParmToLog(coef(object)), use.Hessian = T)
+\method{vcov}{dr4pl}(object, theta = NULL, use.Hessian = T)
 
 \method{vcov}{dr4pl_param}(object, x, y, use.Hessian = T)
 }

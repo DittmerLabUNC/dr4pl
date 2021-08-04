@@ -286,7 +286,6 @@ FindInitialParms <- function(x, y,
     stop("The robust estimation method should be one of \"squared\", \"absolute\",
          \"Huber\" or \"Tukey\".")
   }
-
   ### Set the upper and lower asymptotes
   y.range <- diff(range(y))
 

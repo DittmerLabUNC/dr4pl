@@ -17,7 +17,7 @@ augment.dr4pl <- function(x,
   .resp <- eval(mapping$Response, data)
   .fitted <- MeanResponse(coef(x), x = .dose)
   .resid <- residuals(coef(x), x = .dose, y = .resp)
-  .cooks <- cooks.distance(x)
+  #.cooks <- cooks.distance(x)
   data[['.fitted']] <- .fitted
   data[['.resid']] <- .resid
  # data[['.cooksd']] <- .cooks

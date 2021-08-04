@@ -3,29 +3,6 @@
 
 is_named <- function(x) !is.null(attr(x, 'names'))
 
-replace_theta <- function(x, replace) {
-  repl_nm <- deparse(substitute(replace))
-  if (is_named(x) && is_named(replace)){
-    x_nms <- names(x)
-    r_nms <- names(replace)
-    abortifnot(
-      all(r_nms%in%x_nms),
-      paste0(
-        "Cannot replace named argument ",paste0('`',setdiff(r_nms, x_nms),'`', collapse = ", "),
-        " with any of the following names:\n",
-        "\t", paste0("`",x_nms,"`", collapse = ", "),
-        "\nDo you have a typo?"
-      )
-    )
-    return(replace(x, x_nms %in% r_nms, replace[r_nms %in% x_nms]))
-  } else if (length(replace)==4) {
-    return(replace)
-  } else if (!is.null(replace)){
-    warning(paste0(repl_nm, " is niether length 4 or named. Using defaults inplace of ", repl_nm,".\n"), call. = F)
-  }
-  return(x)
-}
-
 dr4pl_theta_limits_ptype <- function(value = NA_real_) {
   structure(c(theta_1 = value,
               theta_2 = value,

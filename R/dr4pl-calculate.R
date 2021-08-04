@@ -9,10 +9,10 @@ generics::calculate
 #' @param theta an object of class `dr4pl_param`
 #' @param ... extra arguments to be passed to [vcov.dr4pl]
 #' @export
-calculate.dr4pl <- function(object, theta = ParmToLog(coef(object)), level = 0.95, ...) {
+calculate.dr4pl <- function(object, theta = NULL, level = 0.95, ...) {
+  theta <- theta %theta% ParmToLog(coef(object))
   x <- object$data$Dose
   y <- object$data$Response
-  valid_dr4pl_param(theta)
   calculate.dr4pl_param(theta, x, y, level = level, n = object$sample.size, ...)
 }
 
