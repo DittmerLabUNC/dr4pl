@@ -37,10 +37,12 @@
 #' then the covariance of row/column 2 represents theta_2 in linear space.
 #'
 #' @export
-vcov.dr4pl <- function(object, theta = ParmToLog(coef(object)), use.Hessian = T) {
-
+vcov.dr4pl <- function(object, theta = NULL, use.Hessian = T) {
+  
+  theta <- theta %theta% ParmToLog(coef(object))
   x <- object$data$Dose  # Vector of dose levels
   y <- object$data$Response  # Vector of responses
+  valid_dr4pl_param(theta)
   vcov.dr4pl_param(theta, x, y, use.Hessian = use.Hessian)
 }
 

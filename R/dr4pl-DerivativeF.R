@@ -11,7 +11,7 @@ DerivativeF <- function(object, ...) UseMethod("DerivativeF")
 #' @rdname DerivativeF
 #'
 DerivativeF.dr4pl <- function(object, theta = NULL){
-  theta <- theta %theta% coef(object)
+  theta <- theta %theta% ParmToLog(coef(object))
   DerivativeF(theta, object$data$Dose)
 }
 

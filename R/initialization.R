@@ -112,6 +112,7 @@ FindHillBounds <- function(x, y, theta,
 
   Hill.bounds <- data.frame(LogTheta2 = bounds.retheta.2,
                             Theta3 = bounds.retheta.3)
+  class(Hill.bounds) <- c("dr4pl_hill", class(Hill.bounds))
   return(Hill.bounds)
 }
 
@@ -285,7 +286,6 @@ FindInitialParms <- function(x, y,
     stop("The robust estimation method should be one of \"squared\", \"absolute\",
          \"Huber\" or \"Tukey\".")
   }
-
   ### Set the upper and lower asymptotes
   y.range <- diff(range(y))
 
