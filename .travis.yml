@@ -22,6 +22,7 @@ addons:
       - r-cran-ggplot2
       - r-cran-testthat
 #      - r-cran-hdf5
+      - r-cran-drc
       - r-cran-gsl
       - r-cran-knitr
       - r-cran-stringi
