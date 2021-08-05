@@ -21,6 +21,7 @@
 #' scale. TRUE will indicate that `theta_2` has already been
 #' transformed with \link[base]{log10}. This ensures that the
 #' parameters are handled properly later on.
+#' @param x a dr4pl_param object to convert
 #' @details
 #' The function `dr4pl_theta` is a constructor function for the
 #' end user. While the default values for `theta_1`, `theta_2`,
