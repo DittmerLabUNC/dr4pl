@@ -37,10 +37,11 @@
            - apt-get install -y r-cran-rcurl
            - apt-get install -y r-cran-quantreg
            - R -e 'utils::install.packages(c("Rdpack","Matrix","tensor","generics","drc"))'
-           #- R -e 'utils::install.packages("remotes")'
-           #- R -e 'remotes::install_git("https://salsa.debian.org/science-team/nlopt.git")'
-           #- R -e 'devtools::install_deps(dependencies = TRUE)'
-           #- R -e 'utils::install.packages("drc")'
+     - step:
+         caches:
+           - rbuild
+         script:
+           - cd /opt/atlassian/pipelines/agent/build
            - R -e 'devtools::document(roclets=c("rd", "collate", "namespace", "vignette"))'
            - R -e 'knitr::opts_chunk$set(fig.path="inst/image/");knitr::knit("README.Rmd")'
            - R -e 'devtools::check(cran=TRUE);devtools::build()' #manual=FALSE, vignette=FALSE
