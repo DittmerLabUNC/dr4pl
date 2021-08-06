@@ -50,3 +50,4 @@
  definitions:
   caches:
     rdeps: /usr/local/lib/R/site-library
+    rbuild: /usr/local/lib/R/site-library
