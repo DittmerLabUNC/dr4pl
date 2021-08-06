@@ -32,7 +32,7 @@
            - apt-get install -y r-cran-rcpp
            - apt-get install -y r-cran-plyr
            - apt-get install -y r-cran-magrittr
-           - apt-get install -y r-cran-drc
+           #- apt-get install -y r-cran-drc
            - apt-get install -y r-cran-mgcv
            - apt-get install -y r-cran-rcurl
            - apt-get install -y r-cran-quantreg
