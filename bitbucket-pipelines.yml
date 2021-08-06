@@ -9,8 +9,9 @@
          script:
            - cd /opt/atlassian/pipelines/agent/build
            #- ./makefile
+           - R -e 'utils::install.packages("remotes")'
+           - R -e 'remotes::install_git("https://salsa.debian.org/science-team/nlopt.git")'
            - R -e 'devtools::install_deps(dependencies = TRUE)'
-           - yum install nlopt-devel
            - R -e 'utils::install.packages("drc")'
            - R -e 'devtools::document(roclets=c("rd", "collate", "namespace", "vignette"))'
            - R -e 'knitr::opts_chunk$set(fig.path="inst/image/");knitr::knit("README.Rmd")'
