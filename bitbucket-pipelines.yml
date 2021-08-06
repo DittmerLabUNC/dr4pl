@@ -10,11 +10,37 @@
            - cd /opt/atlassian/pipelines/agent/build
            #- ./makefile
            - apt update
-           - apt install -y r-cran-nloptr
+           - apt-get install -y libxml2-dev
+           - apt-get install -y libcurl4-openssl-dev
+           - apt-get install -y libssl-dev
+           - apt-get install -y pandoc
+           - apt-get install -y texlive-latex-extra
+           - apt-get install -y libnlopt-dev
+           - apt-get install -y r-cran-nloptr
+           - apt-get install -y r-cran-multcomp
+           - apt-get install -y r-cran-vegan
+           - apt-get install -y r-cran-memoise
+           - apt-get install -y r-cran-ape
+           - apt-get install -y r-cran-ggplot2
+           - apt-get install -y r-cran-testthat
+           - apt-get install -y r-cran-gsl
+           - apt-get install -y r-cran-knitr
+           - apt-get install -y r-cran-stringi
+           - apt-get install -y r-cran-stringr
+           - apt-get install -y r-cran-memoise
+           - apt-get install -y r-cran-nlme
+           - apt-get install -y r-cran-survival
+           - apt-get install -y r-cran-rcpp
+           - apt-get install -y r-cran-plyr
+           - apt-get install -y r-cran-magrittr
+           - apt-get install -y r-cran-drc
+           - apt-get install -y r-cran-mgcv
+           - apt-get install -y r-cran-rcurl
+           - apt-get install -y r-cran-quantreg
            #- R -e 'utils::install.packages("remotes")'
            #- R -e 'remotes::install_git("https://salsa.debian.org/science-team/nlopt.git")'
-           - R -e 'devtools::install_deps(dependencies = TRUE)'
-           - R -e 'utils::install.packages("drc")'
+           #- R -e 'devtools::install_deps(dependencies = TRUE)'
+           #- R -e 'utils::install.packages("drc")'
            - R -e 'devtools::document(roclets=c("rd", "collate", "namespace", "vignette"))'
            - R -e 'knitr::opts_chunk$set(fig.path="inst/image/");knitr::knit("README.Rmd")'
            - R -e 'devtools::check(cran=TRUE);devtools::build()' #manual=FALSE, vignette=FALSE
