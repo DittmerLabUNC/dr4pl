@@ -36,6 +36,10 @@
            - apt-get install -y r-cran-mgcv
            - apt-get install -y r-cran-rcurl
            - apt-get install -y r-cran-quantreg
+           - apt-get install -y r-cran-Rdpack
+           - apt-get install -y r-cran-Matrix
+           - apt-get install -y r-cran-tensor
+           - apt-get install -y r-cran-generics
            #- R -e 'utils::install.packages("remotes")'
            #- R -e 'remotes::install_git("https://salsa.debian.org/science-team/nlopt.git")'
            #- R -e 'devtools::install_deps(dependencies = TRUE)'
