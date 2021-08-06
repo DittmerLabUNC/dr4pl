@@ -20,7 +20,7 @@ MeanResponse <- function(...) UseMethod("MeanResponse")
 #' @export
 MeanResponse.dr4pl <- function(dr4pl, theta = NULL) {
 
-  theta <- theta %theta% coef(x)
+  theta <- theta %theta% coef(dr4pl)
   MeanResponse(theta, dr4pl$data$Dose)
 }
 

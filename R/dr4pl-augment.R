@@ -11,6 +11,7 @@ generics::augment
 augment.dr4pl <- function(x,
                           data = NULL,
                           ...) {
+
   data <- data %||% x$data
   mapping <- parse_dr4pl_mapping(x$call)
   .dose <- eval(mapping$Dose, data)
