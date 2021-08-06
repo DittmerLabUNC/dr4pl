@@ -9,7 +9,7 @@
          script:
            - cd /opt/atlassian/pipelines/agent/build
            #- ./makefile
-           - apt-get install nlopt-devel
+           - apt-get install libnlopt-dev
            #- R -e 'utils::install.packages("remotes")'
            #- R -e 'remotes::install_git("https://salsa.debian.org/science-team/nlopt.git")'
            - R -e 'devtools::install_deps(dependencies = TRUE)'
