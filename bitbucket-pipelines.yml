@@ -36,7 +36,7 @@
            - apt-get install -y r-cran-mgcv
            - apt-get install -y r-cran-rcurl
            - apt-get install -y r-cran-quantreg
-           - R -e 'utils::install.packages(c("Rdpack","Matrix","tensor","generics","drc"))'
+           - R -e 'utils::install.packages(c("roxygen2","Rdpack","Matrix","tensor","generics","drc"))'
      - step:
          caches:
            - rbuild
