@@ -14,7 +14,6 @@
            - apt-get install -y libcurl4-openssl-dev
            - apt-get install -y libssl-dev
            - apt-get install -y pandoc
-           - apt-get install -y texlive-latex-extra
            - apt-get install -y libnlopt-dev
            - apt-get install -y r-cran-nloptr
            - apt-get install -y r-cran-multcomp
