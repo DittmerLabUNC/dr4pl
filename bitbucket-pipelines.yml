@@ -10,7 +10,7 @@
            - cd /opt/atlassian/pipelines/agent/build
            #- ./makefile
            - apt update
-           - apt install r-cran-nloptr
+           - apt install -y r-cran-nloptr
            #- R -e 'utils::install.packages("remotes")'
            #- R -e 'remotes::install_git("https://salsa.debian.org/science-team/nlopt.git")'
            - R -e 'devtools::install_deps(dependencies = TRUE)'
