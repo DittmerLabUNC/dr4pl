@@ -381,7 +381,7 @@ FindInitialParms <- function(x, y,
     mu.3.vec <- mu.3.vec[mu.3.vec != 1]
 
     theta.mat <- matrix(0, nrow = length(mu.3.vec), ncol = 4)
-    browser()
+ 
     for(i in 1:length(mu.3.vec)) {
 
       mu.3 <- mu.3.vec[i]  # Current mu.3 value

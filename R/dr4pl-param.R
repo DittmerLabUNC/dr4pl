@@ -54,14 +54,16 @@ ParmToLog <- function(x) UseMethod('ParmToLog')
 #' @rdname dr4pl-param
 #' @export
 ParmToLog.dr4pl_theta <- function(x){
-  x[2] <- log10(x[2])
+  if(!is.na(x[2])){
+    x[2] <- log10(x[2])
+  }
   class(x) <- replace(class(x), class(x)=="dr4pl_theta", "dr4pl_log10")
   name_param(x)
 }
 #' @rdname dr4pl-param
 #' @export
 ParmToLog.dr4pl_log10 <- function(x) {
-  warning("Called ParmToLog when theta is already Log space.")
+ # warning("Called ParmToLog when theta is already Log space.")
   x
 }
 #' @rdname dr4pl-param
@@ -70,13 +72,15 @@ LogToParm <- function(x) UseMethod("LogToParm")
 #' @rdname dr4pl-param
 #' @export
 LogToParm.dr4pl_theta <- function(x) {
-  warning("called LogToParm when theta is already Linear space.")
+  #warning("called LogToParm when theta is already Linear space.")
   x
 }
 #' @rdname dr4pl-param
 #' @export
 LogToParm.dr4pl_log10 <- function(x) {
-  x[2] <- 10^(x[2])
+  if (!is.na(x[2])){
+    x[2] <- 10^(x[2])
+  }
   class(x) <- replace(class(x), class(x)=="dr4pl_log10", "dr4pl_theta")
   name_param(x)
 }
