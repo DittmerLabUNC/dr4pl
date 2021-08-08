@@ -1,5 +1,6 @@
-#' @name DerivativeF the derivative values of the mean response function.
+
 #' @title First Order Derivatives of the 4PL Model
+#' @name DerivativeF the derivative values of the mean response function.
 #' @param object Either a dr4pl object, or an
 #' object that can be coerced into a dr4pl_param object
 #' @param x Dose values

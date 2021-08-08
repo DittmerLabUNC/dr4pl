@@ -22,7 +22,7 @@
 #'
 #' @export
 coef.dr4pl <- function(object, ...) {
-
+  
   object$parameters
 }
 

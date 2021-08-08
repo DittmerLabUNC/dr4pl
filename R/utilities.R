@@ -47,11 +47,12 @@ replace_theta <- function(x, replace) {
   return(x)
 }
 
-#' @name is_positive_semi_definite
-#' @description drop and replace for matrixcalc::is.positive.semi.definite.
-#' This is the only function we use from said package, thus it does not
-#' seem right to import this with dr4pl
-#' @keywords internal
+# @title check positive semi definite matrix
+# @name is_positive_semi_definite
+# @description drop and replace for matrixcalc::is.positive.semi.definite.
+# This is the only function we use from said package, thus it does not
+# seem right to import this with dr4pl
+# @keywords internal
 is_positive_semi_definite <- function(x, tol = 1e-08) {
   if (!is.matrix(x))
     stop("argument x is not a matrix")
