@@ -476,7 +476,7 @@ dr4plEst <- function(dose, response,
   } else {
 
     ## Obtain initial parameter estimates.
-    theta.init <- FindInitialParms(x, y, trend, method.init, method.robust, init.parm)
+    theta.init <- FindInitialParms(x, y, trend, method.init, method.robust)
     retheta.init <- ParmToLog(theta.init)
 
     Hill.bounds <- FindHillBounds(x, y, theta.init, use.Hessian, level)
