@@ -102,10 +102,13 @@ as_dr4pl_param.numeric <- function(x, allow.NA = F, ...) {
   warning('A numeric object is being coerced to "dr4pl_param" object.',
           '`theta_2` is assumed to be in linear space. Please use',
           ' `dr4pl_theta()` to construct the theta parameter.', call. = F)
-  #x <- replace_theta(reference, x)
+  x <- replace_theta(dr4pl_theta(), x)
   new_dr4pl_param(x, type = "dr4pl_theta", allow.NA = allow.NA)
 }
-as_dr4pl_param.dr4pl_param <- function(x, ...) x
+as_dr4pl_param.dr4pl_param <- function(x, allow.NA = F, ...) {
+  valid_dr4pl_param(x, allow.NA = allow.NA)
+  x
+}
 
 
 # as_dr4pl_theta <- function(x, ...) UseMethod("as_dr4pl_theta")

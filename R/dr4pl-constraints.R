@@ -11,7 +11,8 @@ dr4pl_theta_limits_ptype <- function(value = NA_real_) {
 }
 
 dr4pl_theta_limits <- function(lowerl = NULL, upperl = NULL) {
-  
+  abortifnot(is.null(lowerl)||is.numeric(lowerl), "lowerl should be a numeric vector")
+  abortifnot(is.null(upperl)||is.numeric(upperl), "upperl should be a numeric vector")
   structure(
     list(
       upperl = replace_theta(dr4pl_theta_limits_ptype(Inf), upperl),
@@ -30,7 +31,7 @@ print.dr4pl_theta_limits <- function(x, ...){
 mold_constr <- function(object, ...) UseMethod("mold_constr")
 
 mold_constr.dr4pl_theta_limits <- function(object, trend = "auto") {
-  
+
   constr.mat <- matrix(c(1, 0, 0, -1), nrow = 1, ncol = 4)
   constr.vec <- 0
   constr.type <- ""
@@ -39,15 +40,15 @@ mold_constr.dr4pl_theta_limits <- function(object, trend = "auto") {
   # Impose a constraint on the slope parameter based on the function argument
   # "trend".
   if(trend == "decreasing") {
-    
+
     constr.mat <- rbind(constr.mat, matrix(c(0, 0, -1, 0), nrow = 1, ncol = 4))
     constr.vec <- c(constr.vec, 0)
   } else if(trend == "increasing") {
-    
+
     constr.mat <- rbind(constr.mat, matrix(c(0, 0, 1, 0), nrow = 1, ncol = 4))
     constr.vec <- c(constr.vec, 0)
   }
-  
+
   #Impose constraints on upper limit and or lower limit
   #"upperl" and "lowerl"
   if(any(upperl<lowerl)) {
@@ -74,7 +75,7 @@ mold_constr.dr4pl_theta_limits <- function(object, trend = "auto") {
     constr.vec <- c(constr.vec, -1*upperl[4])
     constr.type <- c(constr.type, "upperl")
   }
-  
+
   if(!is.infinite(lowerl[1])){
     constr.mat <- rbind(constr.mat, matrix(c(1, 0, 0, 0), nrow = 1, ncol = 4))
     constr.vec <- c(constr.vec, lowerl[1])
@@ -95,7 +96,7 @@ mold_constr.dr4pl_theta_limits <- function(object, trend = "auto") {
     constr.vec <- c(constr.vec, lowerl[4])
     constr.type <- c(constr.type, "lowerl")
   }
-  
+
   res <- structure(list(
     mat = constr.mat,
     vec = constr.vec,
@@ -157,6 +158,6 @@ add_dr4pl_cnstr <- function(object = dr4pl_cnstr(), add, ...) {
     ),
     class = "dr4pl_cnstr"
   )
-  
+
 }
 

@@ -1,22 +1,22 @@
 
-#' @title First Order Derivatives of the 4PL Model
-#' @name DerivativeF the derivative values of the mean response function.
-#' @param object Either a dr4pl object, or an
-#' object that can be coerced into a dr4pl_param object
-#' @param x Dose values
-#'
-#' @keywords internal
-#' @return Derivative values of the mean response function.
+# @title First Order Derivatives of the 4PL Model
+# @name DerivativeF the derivative values of the mean response function.
+# @param object Either a dr4pl object, or an
+# object that can be coerced into a dr4pl_param object
+# @param x Dose values
+#
+# @keywords internal
+# @return Derivative values of the mean response function.
 DerivativeF <- function(object, ...) UseMethod("DerivativeF")
 
-#' @rdname DerivativeF
-#'
+# @rdname DerivativeF
+#
 DerivativeF.dr4pl <- function(object, theta = NULL){
   theta <- theta %theta% ParmToLog(coef(object))
   DerivativeF(theta, object$data$Dose)
 }
 
-#' @rdname DerivativeF
+# @rdname DerivativeF
 DerivativeF.dr4pl_theta <- function(object, x) {
   theta <- object
   theta.1 <- theta[1]
@@ -56,7 +56,7 @@ DerivativeF.dr4pl_theta <- function(object, x) {
 
 
 
-#' @rdname DerivativeF
+# @rdname DerivativeF
 DerivativeF.dr4pl_log10 <- function(object, x) {
 
   #cannot simply multiply by theta[2] because sometimes theta[2] in linear space

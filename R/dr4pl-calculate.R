@@ -29,12 +29,12 @@ calculate.dr4pl_param <- function(object, x, y, n, p = 4, level = 0.95, ...) {
   q.t <- qt(1 - (1 - level)/2, df = n - p)
   std.err <- ESS*sqrt(diag(vcov.mat))
   ci.table <- cbind(object - q.t*std.err, object + q.t*std.err)
-  
+
   colnames(ci.table) <- c(paste(100*(1 - level)/2, "%"),
                           paste(100*(1 - (1 - level)/2), "%"))
-  
+
   row.names(ci.table) <- param_names(object)
-  
+
   res <- list(
     est = object,
     vcov = vcov.mat,
