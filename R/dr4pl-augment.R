@@ -11,13 +11,14 @@ generics::augment
 augment.dr4pl <- function(x,
                           data = NULL,
                           ...) {
+
   data <- data %||% x$data
   mapping <- parse_dr4pl_mapping(x$call)
   .dose <- eval(mapping$Dose, data)
   .resp <- eval(mapping$Response, data)
   .fitted <- MeanResponse(coef(x), x = .dose)
   .resid <- residuals(coef(x), x = .dose, y = .resp)
-  .cooks <- cooks.distance(x)
+  #.cooks <- cooks.distance(x)
   data[['.fitted']] <- .fitted
   data[['.resid']] <- .resid
  # data[['.cooksd']] <- .cooks

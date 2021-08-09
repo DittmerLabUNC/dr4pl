@@ -22,7 +22,7 @@
 #'
 #' @export
 coef.dr4pl <- function(object, ...) {
-
+  
   object$parameters
 }
 
@@ -240,14 +240,15 @@ print.summary.dr4pl <- function(object, ...) {
 #'
 #' @export
 summary.dr4pl <- function(object, theta = NULL, ...) {
-  theta <- theta %theta% coef(object)
-  std.err <- sqrt(diag(vcov(object, theta)))
-  t.stats <- theta/std.err
-  ci <- confint(object, theta)
-
-  TAB <- cbind(data.frame(Estimate = as.numeric(object$parameters),
-                    StdErr = std.err), ci)
-
+  
+  theta <- theta %theta% ParmToLog(coef(object))
+  cal <- calculate(object, theta, ...)
+  TAB <- cbind(
+    data.frame(Estimate = as.numeric(cal$est),
+               StdErr = as.numeric(cal$std.err)),
+    cal$ci.table)
+  
+  rownames(TAB) <- param_names(theta)
   res <- list(call = object$call,
               coefficients = TAB)
 

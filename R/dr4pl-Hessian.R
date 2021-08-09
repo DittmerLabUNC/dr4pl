@@ -9,7 +9,6 @@
 Hessian <- function(theta, x, y) UseMethod("Hessian")
 
 Hessian.dr4pl_theta <- function(theta, x, y) {
-
   n <- length(x)  # Number of observations
   p <- length(theta)  # Number of parameters
 
@@ -69,8 +68,10 @@ Hessian.dr4pl_theta <- function(theta, x, y) {
 # reparameterized parameters.
 Hessian.dr4pl_log10 <- function(theta, x, y) {
 
+
   n <- length(x)  # Number of observations
   p <- length(theta)  # Number of parameters
+
 
   theta.1 <- theta[1]
   theta.2 <- theta[2]
@@ -85,10 +86,12 @@ Hessian.dr4pl_log10 <- function(theta, x, y) {
   deriv.eta.2 <- -theta.3*log(10)*eta
   deriv.eta.3 <- (log10(x)-theta.2)*log(10)*eta
 
+
   second.deriv.f[1, 1, ] <- 0
   second.deriv.f[1, 2, ] <- deriv.eta.2/(1+eta)^2
   second.deriv.f[1, 3, ] <- deriv.eta.3/(1+eta)^2
   second.deriv.f[1, 4, ] <- 0
+
 
   second.deriv.f[2, 2, ] <- ((theta.4 - theta.1) * theta.3 * log(10) * deriv.eta.2 /
                                ((1+eta)^2)) * (1 - (2 * eta/(1 + eta)))
@@ -114,6 +117,7 @@ Hessian.dr4pl_log10 <- function(theta, x, y) {
 
   hessian <- 2*t(deriv.f)%*%deriv.f -
     2*tensor(A = second.deriv.f, B = residuals, alongA = 3, alongB = 1)
+
 
   return(hessian)
 }

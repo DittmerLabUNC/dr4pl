@@ -46,7 +46,7 @@ FindHillBounds <- function(x, y, theta,
   ## When the Hessian matrix is used.
   if(use.Hessian) {
 
-    Hessian <- HessianLogIC50(retheta, x, y)
+    Hessian <- Hessian(retheta, x, y)
 
     # Obtain a positie definite approximation of the Hessian matrix
     C.hat <- Matrix::nearPD(Hessian)$mat/2
@@ -112,6 +112,7 @@ FindHillBounds <- function(x, y, theta,
 
   Hill.bounds <- data.frame(LogTheta2 = bounds.retheta.2,
                             Theta3 = bounds.retheta.3)
+  class(Hill.bounds) <- c("dr4pl_hill", class(Hill.bounds))
   return(Hill.bounds)
 }
 
@@ -285,7 +286,6 @@ FindInitialParms <- function(x, y,
     stop("The robust estimation method should be one of \"squared\", \"absolute\",
          \"Huber\" or \"Tukey\".")
   }
-
   ### Set the upper and lower asymptotes
   y.range <- diff(range(y))
 
@@ -296,7 +296,7 @@ FindInitialParms <- function(x, y,
 
   ### Standard logistic method
   if(method.init == "logistic") {
-
+    
     ## Obtain initial parameter estimates using the logistic method
     theta.Hill <- Logistic(x, y, y.max, y.min)
 
@@ -381,7 +381,7 @@ FindInitialParms <- function(x, y,
     mu.3.vec <- mu.3.vec[mu.3.vec != 1]
 
     theta.mat <- matrix(0, nrow = length(mu.3.vec), ncol = 4)
-
+ 
     for(i in 1:length(mu.3.vec)) {
 
       mu.3 <- mu.3.vec[i]  # Current mu.3 value
@@ -473,7 +473,7 @@ Logistic <- function(x, y, theta.1, theta.4) {
   theta.3 <- coef.Hill[2]
   theta.2 <- exp(-coef.Hill[1]/coef.Hill[2])
   theta <- c(theta.1,theta.2,theta.3,theta.4)
-  if(anyNA(theta)) {
+  if(anyNA(theta)|| (!is.na(theta[2])&&theta[2]<=0)) {
     return(NULL)
   }
   theta.init <- new_dr4pl_theta(theta)

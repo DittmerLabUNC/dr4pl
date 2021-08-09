@@ -1,15 +1,58 @@
 
 # Utility functions
 
-`%||%` <- function(a, b) if (is.null(a)) b else a
+# utility rehash of if null do take other value.
+`%||%` <- function(lhs, rhs) if (is.null(lhs)) rhs else lhs
 
-`%theta%` <- function(a,b) if(is.null(a)) b else new_dr4pl_theta(a)
+# if lhs is null, take rhs, if not null, coerce lhs to a dr4pl_theta with rhs as reference.
+`%theta%` <- function(lhs, rhs) if(is.null(lhs)) rhs else as_dr4pl_param(lhs, allow.NA = T)
 
-#' @name is_positive_semi_definite
-#' @description drop and replace for matrixcalc::is.positive.semi.definite.
-#' This is the only function we use from said package, thus it does not
-#' seem right to import this with dr4pl
-#' @keywords internal
+# # simple magrittr pipe rehash
+# `%>%` <- function(lhs, rhs) {
+#   lhs <- substitute(lhs)
+#   rhs <- substitute(rhs)
+#   new_call <- substitute(r(l), list(r = rhs[[1]], l = lhs))
+#   new_call[names(rhs[-1])] <- rhs[-1]
+#   eval(new_call, envir = parent.frame())
+# }
+# You may see:
+# theta <- theta %theta% coef(object) %>% ParmToLog()
+#as a one-liner. Essentially, if theta is null, use
+# coef(object) and then convert to ParmToLog()
+# if theta is not null, attempt to replace
+# theta values in coef(object) and then convert
+# to ParmToLog()
+
+replace_theta <- function(x, replace) {
+  repl_nm <- deparse(substitute(replace))
+  if (is_named(x) && is_named(replace)){
+    x_nms <- names(x)
+    r_nms <- names(replace)
+    abortifnot(
+      all(r_nms%in%x_nms),
+      paste0(
+        "Cannot replace named argument ",paste0('`',setdiff(r_nms, x_nms),'`', collapse = ", "),
+        " with any of the following names:\n",
+        "\t", paste0("`",x_nms,"`", collapse = ", "),
+        "\nDo you have a typo?"
+      )
+    )
+    lgl <- x_nms %in% r_nms[!r_nms %in% names(replace)[is.na(replace)]] 
+    return(replace(x, lgl, replace[x_nms[lgl]]))
+  } else if (length(replace)==4) {
+    return(replace)
+  } else if (!is.null(replace)){
+    warning(paste0(repl_nm, " is niether length 4 or named. Using defaults:\n", print_output(x)), call. = F)
+  }
+  return(x)
+}
+
+# @title check positive semi definite matrix
+# @name is_positive_semi_definite
+# @description drop and replace for matrixcalc::is.positive.semi.definite.
+# This is the only function we use from said package, thus it does not
+# seem right to import this with dr4pl
+# @keywords internal
 is_positive_semi_definite <- function(x, tol = 1e-08) {
   if (!is.matrix(x))
     stop("argument x is not a matrix")
@@ -103,24 +146,22 @@ weave_signs <- function(x, signs) {
 #                                                 ncol = 4), c(0, 40, -40, -10, 10))  %>%
 #   stop()
 
-#' @title P_hat
-#' @param obj a dr4pl object
-#' @export
-P_hat <- function(obj, log10 = T) {
-  parm <- if(log10) ParmToLog(coef(obj)) else LogToParm(coef(obj))
-  print(parm)
-  F. <- DerivativeF(parm, obj$data$Dose)
-  F. %*% MASS::ginv(t(F.)%*%F.) %*% t(F.)
-  # C_hat <- vcov.dr4pl(obj, coef(obj), use.Hessian = F)
-  # F.%*%C_hat%*%t(F.)
-}
-
-#' @title dr4pl-cooks.distance
-#' @param model a dr4pl object
-#' @export
-cooks.distance.dr4pl <- function(model, ...) {
-  hatVal <- diag(P_hat(model))
-  resid <- residuals(model)
-  mse <- sum((resid^2)^2)/(model$sample.size - 4)
-  (residuals(model)^2) * (hatVal/((1-hatVal)^2)/(4 * mse))
-}
+# #' @title P_hat
+# #' @param obj a dr4pl object
+# P_hat <- function(obj, log10 = T) {
+#   parm <- if(log10) ParmToLog(coef(obj)) else LogToParm(coef(obj))
+#   print(parm)
+#   F. <- DerivativeF(parm, obj$data$Dose)
+#   F. %*% MASS::ginv(t(F.)%*%F.) %*% t(F.)
+#   # C_hat <- vcov.dr4pl(obj, coef(obj), use.Hessian = F)
+#   # F.%*%C_hat%*%t(F.)
+# }
+# 
+# #' @title dr4pl-cooks.distance
+# #' @param model a dr4pl object
+# cooks.distance.dr4pl <- function(model, ...) {
+#   hatVal <- diag(P_hat(model))
+#   resid <- residuals(model)
+#   mse <- sum((resid^2)^2)/(model$sample.size - 4)
+#   (residuals(model)^2) * (hatVal/((1-hatVal)^2)/(4 * mse))
+# }
