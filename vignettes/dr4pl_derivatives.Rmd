@@ -47,6 +47,16 @@ $$
   \frac{\partial}{\partial x} [g(h(x))] = \frac{\partial g}{\partial h}\cdot\frac{\partial h}{\partial x}
 \end{align}
 $$
+
+#### Clairaut's Theorem
+
+Given $F(x,y)$ is defined on a plane that contains points (a,b), and $F_{xy}$ and $F_{yx}$ are continuous on that plane then: 
+$$
+\begin{align}
+  \tag{0.4}
+  \frac{\partial^2 F}{\partial x \partial y} = \frac{\partial^2 F}{\partial y \partial x}
+\end{align}
+$$
 </details>
 
 
@@ -136,20 +146,20 @@ $$
 <details><summary>proof</summary>
 $$
 \begin{align}
-  \tag{4.1.1}
+  \tag{4.1}
   \frac{\partial\bar{f}}{\partial\theta_1} = \frac{\partial}{\partial\theta_1}(\theta_1 + \frac{\theta_4 - \theta_1}{1 + \bar{\rho}})
 \end{align}
 $$
 
 $$
 \begin{align}
-  \tag{4.1.2}
+  \tag{4.2}
   = \frac{\partial}{\partial\theta_1}\theta_1 + \frac{\partial}{\partial\theta_1}(\frac{\theta_4 - \theta_1}{1 + \bar{\rho}}))
 \end{align}
 $$
 $$
 \begin{align}
-  \tag{4.1.3}
+  \tag{4.3}
   \frac{\partial\bar{f}}{\partial\theta_1} = 1 - \frac{1}{1 + \bar{\rho}}
 \end{align}
 $$
@@ -170,7 +180,7 @@ $$
 
 $$
 \begin{align}
-  \tag{5.1.1}
+  \tag{5.1}
   \frac{\partial\bar{f}}{\partial\bar{\theta_2}} = \frac{\partial}{\partial\bar{\theta_2}}[\theta_1 + \frac{\theta_4 - \theta_1}{1 + \bar{\rho}}]
 \end{align}
 $$
@@ -179,7 +189,7 @@ we can rewrite the right hand side in the following manor by first removing the 
 
 $$
 \begin{align}
-  \tag{5.1.2}
+  \tag{5.2}
    = \frac{\partial}{\partial\bar{\theta_2}}[(\theta_4 - \theta_1)\cdot(1 + \bar{\rho})^{-1}]
 \end{align}
 $$
@@ -188,14 +198,14 @@ by the product rule:
 
 $$
 \begin{align}
-  \tag{5.1.3}
+  \tag{5.3}
   = \frac{\partial}{\partial\bar{\theta_2}}[\theta_4 - \theta_1]\cdot(1 + \bar{\rho})^{-1} + \frac{\partial}{\partial \bar{\theta_2}}[(1 + \bar{\rho})^{-1}]\cdot(\theta_4-\theta_1)
 \end{align}
 $$
 
 $$
 \begin{align}
-  \tag{5.1.4}
+  \tag{5.4}
    = 0 + \frac{\partial}{\partial \bar{\theta_2}}[(1 + \bar{\rho})^{-1}]\cdot(\theta_4-\theta_1)
 \end{align}
 $$
@@ -204,14 +214,14 @@ by the power and chain rule we get
 
 $$
 \begin{align}
-  \tag{5.1.5}
+  \tag{5.5}
    = -(1 + \bar{\rho})^{-2}\cdot(\theta_4-\theta_1)\cdot \frac{\partial \bar{\rho}}{\partial \bar{\theta_2}}
 \end{align}
 $$
 
 $$
 \begin{align}
-  \tag{5.1.6}
+  \tag{5.6}
    = -\frac{\theta_4-\theta_1}{(1 + \bar{\rho})^{2}}\cdot \frac{\partial \bar{\rho}}{\partial \bar{\theta_2}}
 \end{align}
 $$
@@ -220,7 +230,7 @@ by equation (3.2) we arrive at
 
 $$
 \begin{align}
-  \tag{5.1.7}
+  \tag{5.7}
   \frac{\partial\bar{f}}{\partial\bar{\theta_2}} =\frac{\theta_4 - \theta_1}{(1 + \bar{\rho})^2}\cdot \ln(10)\cdot\bar{\rho}\cdot\theta_3
 \end{align}
 $$
@@ -239,11 +249,11 @@ $$
 
 <details><summary>proof</summary>
 
-The proof to equation 6 has the same steps in equations (5.1.1) - (5.1.6), except we are deriving with respects to $\theta_3$
+The proof to equation 6 has the same steps in equations (5.1) - (5.6), except we are deriving with respects to $\theta_3$
 
 $$
 \begin{align}
-  \tag{6.1.1}
+  \tag{6.1}
   \frac{\partial\bar{f}}{\partial\theta_3} = \frac{\partial}{\partial\theta_3}[\theta_1 + \frac{\theta_4 - \theta_1}{1 + \bar{\rho}}]
 \end{align}
 $$
@@ -252,7 +262,7 @@ we can rewrite the right hand side in the following manor by first removing the 
 
 $$
 \begin{align}
-  \tag{6.1.2}
+  \tag{6.2}
    = \frac{\partial}{\partial\theta_3}[(\theta_4 - \theta_1)\cdot(1 + \bar{\rho})^{-1}]
 \end{align}
 $$
@@ -261,14 +271,14 @@ by the product rule:
 
 $$
 \begin{align}
-  \tag{6.1.3}
+  \tag{6.3}
   = \frac{\partial}{\partial\theta_3}[\theta_4 - \theta_1]\cdot(1 + \bar{\rho})^{-1} + \frac{\partial}{\partial \theta_3}[(1 + \bar{\rho})^{-1}]\cdot(\theta_4-\theta_1)
 \end{align}
 $$
 
 $$
 \begin{align}
-  \tag{6.1.4}
+  \tag{6.4}
    = 0 + \frac{\partial}{\partial \theta_3}[(1 + \bar{\rho})^{-1}]\cdot(\theta_4-\theta_1)
 \end{align}
 $$
@@ -277,14 +287,14 @@ by the power and chain rule we get
 
 $$
 \begin{align}
-  \tag{6.1.5}
+  \tag{6.5}
    = -(1 + \bar{\rho})^{-2}\cdot(\theta_4-\theta_1)\cdot \frac{\partial \bar{\rho}}{\partial \theta_3}
 \end{align}
 $$
 
 $$
 \begin{align}
-  \tag{6.1.6}
+  \tag{6.6}
    = -\frac{\theta_4-\theta_1}{(1 + \bar{\rho})^{2}}\cdot \frac{\partial \bar{\rho}}{\partial \theta_3}
 \end{align}
 $$
@@ -293,7 +303,7 @@ by equation (3.3) we arrive at
 
 $$
 \begin{align}
-  \tag{6.1.7}
+  \tag{6.7}
   \frac{\partial\bar{f}}{\partial\theta_3} =-\frac{\theta_4 - \theta_1}{(1 + \bar{\rho})^2}\cdot(x - \bar{\theta_2})\cdot\ln(10)\cdot\bar{\rho}
 \end{align}
 $$
@@ -313,20 +323,20 @@ $$
 <details><summary>proof</summary>
 $$
 \begin{align}
-  \tag{7.1.1}
+  \tag{7.1}
   \frac{\partial\bar{f}}{\partial\theta_4} = \frac{\partial}{\partial\theta_4}(\theta_1 + \frac{\theta_4 - \theta_1}{1 + \bar{\rho}})
 \end{align}
 $$
 
 $$
 \begin{align}
-  \tag{7.1.2}
+  \tag{7.2}
   = \frac{\partial}{\partial\theta_4}\theta_1 + \frac{\partial}{\partial\theta_4}(\frac{\theta_4 - \theta_1}{1 + \bar{\rho}}))
 \end{align}
 $$
 $$
 \begin{align}
-  \tag{7.1.3}
+  \tag{7.3}
   \frac{\partial\bar{f}}{\partial\theta_4} = \frac{1}{1 + \bar{\rho}}
 \end{align}
 $$
@@ -352,7 +362,7 @@ $$
 
 $$
 \begin{align}
-  \tag{8.1.1}
+  \tag{8.1}
   \frac{\partial f}{\partial\theta_2} = \frac{\partial f}{\partial \bar{\theta_2}}\cdot\frac{\partial \bar{\theta_2}}{\partial \theta_2}
 \end{align}
 $$
@@ -367,14 +377,14 @@ and by equation (5) we arrive at
 
 $$
 \begin{align}
-  \tag{8.1.2}
+  \tag{8.2}
   \frac{\partial f}{\partial\theta_2} = \frac{\partial f}{\partial \bar{\theta_2}}\cdot\frac{\partial \bar{\theta_2}}{\partial \theta_2}
 \end{align}
 $$
 
 $$
 \begin{align}
-  \tag{8.1.3}
+  \tag{8.3}
   = \frac{\theta_4 - \theta_1}{(1 + \bar{\rho})^2}\cdot \ln(10)\cdot\bar{\rho}\cdot\theta_3\cdot\frac{1}{\ln10\cdot\theta_2}
 \end{align}
 $$
@@ -385,5 +395,526 @@ $$
 \end{align}
 $$
 
+</details>
+
+
+
+
+
+
+## Second Derivatives of $\bar{f}(x|\bar{\theta})$
+
+Due to the equivalence of equation (0.4), we do not need to compute all the the partial derivatives, only 10 of the 16 combinations. Again, I will start with equation (3) and then show the differences with equation (1) when applicable. This only is necessary when working with $\bar{\theta_2}$ which would otherwise be $\theta_2$ if using equation (1).
+
+Again, to make computation easier lets remember the partial derivatives of $\bar{\rho}$, specifically equation (3.2) and (3.3).
+
+for brevity, I will refer to equation (3) via $f$ instead of $\bar{f}$
+
+### Derivative: $\frac{\partial}{\partial \theta_1}[\frac{\partial f}{\partial \theta_1}]$
+
+$$
+\begin{align}
+  \tag{8}
+  \frac{\partial^2 f}{\partial \theta_1^2} = 0
+\end{align}
+$$
+
+<details><summary>proof</summary>
+
+$$
+\begin{align}
+  \tag{8.1}
+  \frac{\partial^2 f}{\partial \theta_1^2} = \frac{\partial}{\partial \theta_1}[\frac{\partial f}{\partial \theta_1}]
+\end{align}
+$$
+
+$$
+\begin{align}
+  \tag{8.2}
+  = \frac{\partial}{\partial \theta_1}[1 - \frac{1}{1 + \bar{\rho}}]
+\end{align}
+$$
+
+$$
+\begin{align}
+  \tag{8.3}
+  = 0
+\end{align}
+$$
+
+</details>
+
+
+### Derivative: $\frac{\partial}{\partial \theta_1}[\frac{\partial f}{\partial \bar{\theta_2}}]$
+
+$$
+\begin{align}
+  \tag{9}
+  \frac{\partial^2 f}{\partial \theta_1\partial\bar{\theta_2}} = \frac{\partial \bar{\rho}}{\partial\bar{\theta_2}}\cdot\frac{1}{(1+\bar{\rho})^2}
+\end{align}
+$$
+
+<details><summary>proof</summary>
+$$
+\begin{align}
+	\tag{9.1}
+	\frac{\partial^2 f}{\partial \theta_1\partial\bar{\theta_2}} = \frac{\partial}{\partial \theta_1}[\frac{\partial f}{\partial \bar{\theta_2}}]
+\end{align}
+$$
+
+by equation (5.6)
+
+$$
+\begin{align}
+	\tag{9.2}
+	= \frac{\partial}{\partial \theta_1}[-\frac{\theta_4-\theta_1}{(1 + \bar{\rho})^{2}}\cdot \frac{\partial \bar{\rho}}{\partial \bar{\theta_2}}]
+\end{align}
+$$
+
+Since neither equation (3.2)  nor $\bar{\rho}$ depends on $\theta_1$, we can treat them as a constants
+
+$$
+\begin{align}
+	\tag{9.3}
+	= -\frac{1}{(1+\bar{\rho})^2}\cdot \frac{\partial \bar{\rho}}{\partial \bar{\theta_2}}\cdot\frac{\partial}{\partial \theta_1}[\theta_4-\theta_1]
+\end{align}
+$$
+
+$$
+\begin{align}
+	\tag{9.4}
+  = \frac{\partial \bar{\rho}}{\partial\bar{\theta_2}}\cdot\frac{1}{(1+\bar{\rho})^2}
+\end{align}
+$$
+
+</details>
+
+### Derivative: $\frac{\partial}{\partial \theta_1}[\frac{\partial f}{\partial \theta_3}]$
+
+$$
+\begin{align}
+	\tag{10}
+	\frac{\partial^2 f}{\partial\theta_1\partial\theta_3} = \frac{\partial\bar{\rho}}{\partial\theta_3}\cdot\frac{1}{(1+\bar{\rho})^2}
+\end{align}
+$$
+
+<details><summary>proof</summary>
+
+$$
+\begin{align}
+	\tag{10.1}
+	\frac{\partial^2 f}{\partial\theta_1\partial\theta_3} = \frac{\partial}{\partial\theta_1}[\frac{\partial f}{\partial\theta_3}]
+\end{align}
+$$
+
+by equation (6.6)
+
+$$
+\begin{align}
+	\tag{10.2}
+	=\frac{\partial}{\partial\theta_1}[-\frac{\theta_4-\theta_1}{(1 + \bar{\rho})^{2}}\cdot \frac{\partial \bar{\rho}}{\partial \theta_3}]
+\end{align}
+$$
+
+by similar logic shown in 9.2-9.3, we can rewrite constants
+
+$$
+\begin{align}
+	\tag{10.2}
+	=-\frac{1}{(1 + \bar{\rho})^{2}}\cdot \frac{\partial \bar{\rho}}{\partial \theta_3}\cdot\frac{\partial}{\partial\theta_1}[\theta_4-\theta_1]
+\end{align}
+$$
+
+$$
+\begin{align}
+	\tag{10.3}
+	= \frac{\partial\bar{\rho}}{\partial\theta_3}\cdot\frac{1}{(1+\bar{\rho})^2}
+\end{align}
+$$
+
+</details>
+
+### Derivative: $\frac{\partial}{\partial \theta_1}[\frac{\partial f}{\partial \theta_4}]$
+
+$$
+\begin{align}
+	\tag{11}
+	\frac{\partial^2 f}{\partial\theta_1\partial\theta_4} = 0
+\end{align}
+$$
+
+<details><summary>proof</summary>
+
+$$
+\begin{align}
+	\tag{11.1}
+	\frac{\partial^2 f}{\partial\theta_1\partial\theta_4} = \frac{\partial}{\partial\theta_1}[\frac{\partial f}{\partial\theta_4}]
+\end{align}
+$$
+
+by equation (7)
+
+$$
+\begin{align}
+	\tag{11.2}
+	= \frac{\partial}{\partial\theta_1}[\frac{1}{1 + \bar{\rho}}]
+\end{align}
+$$
+
+Since $\theta_1$ isn't present, we are taking a derivative of a constant
+
+$$
+\begin{align}
+	\tag{11.3}
+	\frac{\partial^2 f}{\partial\theta_1\partial\theta_4} = 0
+\end{align}
+$$
+
+</details>
+
+### Derivative: $\frac{\partial}{\partial \bar{\theta_2}}[\frac{\partial f}{\partial \bar{\theta_2}}]$
+
+
+$$
+\begin{align}
+	\tag{12}
+	\frac{\partial^2 f}{\partial \bar{\theta_2}^2}=\frac{\theta_4-\theta_1}{(1 + \bar{\rho})^{2}}\cdot\frac{\partial \bar{\rho}}{\partial\bar{\theta_2}}\cdot\ln(10)\cdot\theta_3\cdot(1 - \frac{2\bar\rho}{1+\bar\rho})
+\end{align}
+$$
+<details><summary>proof</summary>
+
+$$
+\begin{align}
+	\tag{12.1}
+	\frac{\partial^2 f}{\partial \bar{\theta_2}^2}=\frac{\partial}{\partial \bar{\theta_2}}[\frac{\partial f}{\partial \bar{\theta_2}}]
+\end{align}
+$$
+
+by equation (5)
+
+$$
+\begin{align}
+	\tag{12.2}
+	=\frac{\partial}{\partial\bar{\theta_2}}[\frac{\theta_4 - \theta_1}{(1 + \bar{\rho})^2}\cdot \ln(10)\cdot\bar{\rho}\cdot\theta_3]
+\end{align}
+$$
+
+First, I will redistribute constants outside the derivative
+
+$$
+\begin{align}
+	\tag{12.3}
+	=(\theta_4-\theta_1)\cdot\ln(10)\cdot\theta_3\cdot\frac{\partial}{\partial\bar{\theta_2}}[\bar{\rho}\cdot(1+\bar{\rho})^{-2}]
+\end{align}
+$$
+
+by the product rule
+
+$$
+\begin{align}
+	\tag{12.4}
+	=(\theta_4-\theta_1)\cdot\ln(10)\cdot\theta_3\cdot(\frac{\partial \bar{\rho}}{\partial\bar{\theta_2}}\cdot(1 + \bar{\rho})^{-2} + \bar{\rho}\cdot\frac{\partial}{\partial\bar{\theta_2}}[(1 + \bar{\rho})^{-2}])
+\end{align}
+$$
+
+following the chain rule and power rule
+
+$$
+\begin{align}
+	\tag{12.5}
+	=(\theta_4-\theta_1)\cdot\ln(10)\cdot\theta_3\cdot(\frac{\partial \bar{\rho}}{\partial\bar{\theta_2}}\cdot\frac{1}{(1 + \bar{\rho})^{2}} - \frac{2\bar\rho}{(1+\bar\rho)^3}\cdot\frac{\partial \bar{\rho}}{\partial\bar{\theta_2}})
+\end{align}
+$$
+
+We will then redistribute 
+
+$$
+\begin{align}
+	\tag{12.6}
+	=\frac{\theta_4-\theta_1}{(1 + \bar{\rho})^{2}}\cdot\frac{\partial \bar{\rho}}{\partial\bar{\theta_2}}\cdot\ln(10)\cdot\theta_3\cdot(1 - \frac{2\bar\rho}{1+\bar\rho})
+\end{align}
+$$
+
+</details>
+
+
+
+
+
+
+### Derivative: $\frac{\partial}{\partial \bar{\theta_2}}[\frac{\partial f}{\partial\theta_3}]$
+
+
+$$
+\begin{align}
+	\tag{13}
+	\frac{\partial^2 f}{\partial \bar{\theta_2}\partial\theta_3}=\bar\rho\cdot\ln(10)\cdot\frac{\theta_4-\theta_1}{(1+\bar\rho)^2}(\frac{2(x-\bar\theta_2)}{1+\bar\rho}\cdot\frac{\partial\bar\rho}{\partial\bar\theta_2}+1 +\ln(10)\cdot\theta_3\cdot (x-\bar\theta_2))
+\end{align}
+$$
+
+
+<details><summary>proof</summary>
+
+$$
+\begin{align}
+	\tag{13.1}
+	\frac{\partial^2 f}{\partial \bar{\theta_2}\partial\theta_3}=\frac{\partial}{\partial \bar{\theta_2}}[\frac{\partial f}{\partial \theta_3}]
+\end{align}
+$$
+
+by equation (6)
+
+$$
+\begin{align}
+	\tag{13.2}
+	=\frac{\partial}{\partial \bar{\theta_2}}[-\frac{\theta_4 - \theta_1}{(1 + \bar{\rho})^2}\cdot  (x - \bar{\theta_2})\cdot\ln(10)\cdot\bar{\rho}]
+\end{align}
+$$
+
+redistribute constants outside the derivative
+
+$$
+\begin{align}
+	\tag{13.3}
+	=-\ln(10)\cdot(\theta_4-\theta_1)\cdot\frac{\partial}{\partial \bar{\theta_2}}[(1 + \bar{\rho})^{-2}\cdot  (x - \bar{\theta_2})\cdot\bar{\rho}]
+\end{align}
+$$
+
+using the product rule we receive
+
+$$
+\begin{align}
+	\tag{13.4}
+	=-\ln(10)\cdot(\theta_4-\theta_1)(\frac{\partial}{\partial \bar{\theta_2}}[(1 + \bar{\rho})^{-2}]\cdot(x - \bar{\theta_2})\cdot\bar{\rho} + \frac{\partial}{\partial \bar{\theta_2}}[x-\bar\theta_2]\cdot(1 + \bar{\rho})^{-2}\cdot\bar\rho + \frac{\partial\bar\rho}{\partial \bar{\theta_2}}\cdot(1 + \bar{\rho})^{-2}\cdot(x-\bar\theta_2))
+\end{align}
+$$
+
+simplifying the derivations
+
+$$
+\begin{align}
+	\tag{13.5}
+	=-\ln(10)\cdot(\theta_4-\theta_1)(-\frac{2\bar\rho(x-\bar\theta_2)}{(1+\bar\rho)^3}\cdot\frac{\partial\bar\rho}{\partial\bar\theta_2}-\frac{\bar\rho}{(1+\bar\rho)^2} + \frac{\partial\bar\rho}{\partial \bar{\theta_2}}\cdot\frac{x-\bar\theta_2}{(1 + \bar{\rho})^{2}})
+\end{align}
+$$
+
+In order to reduce further, we need to expand the $\frac{\partial\bar\rho}{\partial\bar\theta_2}$ term.
+
+$$
+\begin{align}
+	\tag{13.6}
+	=-\ln(10)\cdot(\theta_4-\theta_1)(-\frac{2\bar\rho(x-\bar\theta_2)}{(1+\bar\rho)^3}\cdot\frac{\partial\bar\rho}{\partial\bar\theta_2}-\frac{\bar\rho}{(1+\bar\rho)^2} -\ln(10)\cdot\bar{\rho}\cdot\theta_3\cdot\frac{x-\bar\theta_2}{(1 + \bar{\rho})^{2}})
+\end{align}
+$$
+
+$$
+\begin{align}
+	\tag{13.6}
+	=\bar\rho\cdot\ln(10)\cdot\frac{\theta_4-\theta_1}{(1+\bar\rho)^2}(\frac{2(x-\bar\theta_2)}{1+\bar\rho}\cdot\frac{\partial\bar\rho}{\partial\bar\theta_2}+1 +\ln(10)\cdot\theta_3\cdot (x-\bar\theta_2))
+\end{align}
+$$
+
+</details>
+
+
+
+
+
+
+
+### Derivative: $\frac{\partial}{\partial \bar{\theta_2}}[\frac{\partial f}{\partial\theta_4}]$
+
+
+$$
+\begin{align}
+	\tag{14}
+	\frac{\partial^2 f}{\partial \bar{\theta_2}\partial\theta_4}=\frac{\bar\rho\cdot\theta_3\cdot\ln(10)}{(1+\bar\rho)^2}
+\end{align}
+$$
+
+
+<details><summary>proof</summary>
+
+$$
+\begin{align}
+	\tag{14.1}
+	\frac{\partial^2 f}{\partial \bar{\theta_2}\partial\theta_4}=\frac{\partial}{\partial \bar{\theta_2}}[\frac{\partial f}{\partial \theta_4}]
+\end{align}
+$$
+
+by equation (7)
+
+$$
+\begin{align}
+	\tag{14.2}
+	= \frac{\partial}{\partial \bar{\theta_2}}[\frac{1}{1 + \bar{\rho}}]
+\end{align}
+$$
+
+by the power rule
+
+$$
+\begin{align}
+	\tag{14.3}
+	= -\frac{1}{(1+\bar\rho)^2}\cdot\frac{\partial\bar\rho}{\partial\bar\theta_2}
+\end{align}
+$$
+
+
+$$
+\begin{align}
+	\tag{14.4}
+	=\frac{\bar\rho\cdot\theta_3\cdot\ln(10)}{(1+\bar\rho)^2}
+\end{align}
+$$
+
+</details>
+
+
+### Derivative: $\frac{\partial}{\partial \theta_3}[\frac{\partial f}{\partial\theta_3}]$
+
+$$
+\begin{align}
+	\tag{15}
+	\frac{\partial^2 f}{\partial \theta_3^2} = -\frac{\theta_4 - \theta_1}{(1+\bar\rho)^2}\cdot(x - \bar{\theta_2})\cdot\ln(10)\cdot\frac{\partial\bar\rho}{\partial\theta_3}\cdot(1 - \frac{2\bar\rho}{1+\bar\rho})
+\end{align}
+$$
+
+<details><summary>proof</summary>
+
+$$
+\begin{align}
+	\tag{15.1}
+	\frac{\partial^2 f}{\partial \theta_3^2}=\frac{\partial}{\partial \theta_3}[\frac{\partial f}{\partial \theta_3}]
+\end{align}
+$$
+
+by equation (6)
+
+$$
+\begin{align}
+	\tag{15.2}
+	= \frac{\partial}{\partial \theta_3}[-\frac{\theta_4 - \theta_1}{(1 + \bar{\rho})^2}\cdot  (x - \bar{\theta_2})\cdot\ln(10)\cdot\bar{\rho}]
+\end{align}
+$$
+
+redistribute constants
+
+$$
+\begin{align}
+	\tag{15.3}
+	= -(\theta_4 - \theta_1)\cdot(x - \bar{\theta_2})\cdot\ln(10)\cdot\frac{\partial}{\partial \theta_3}[(1 + \bar{\rho})^{-2}\cdot  \bar{\rho}]
+\end{align}
+$$
+
+due to the product rule
+
+$$
+\begin{align}
+	\tag{15.4}
+	= -(\theta_4 - \theta_1)\cdot(x - \bar{\theta_2})\cdot\ln(10)\cdot(\bar\rho\cdot\frac{\partial}{\partial\theta_3}[(1+\bar\rho)^{-2}] + \frac{\partial\bar\rho}{\partial\theta_3}\cdot(1+\bar\rho)^{-2})
+\end{align}
+$$
+
+
+$$
+\begin{align}
+	\tag{15.5}
+	= -(\theta_4 - \theta_1)\cdot(x - \bar{\theta_2})\cdot\ln(10)\cdot(-\frac{2\bar\rho}{(1+\bar\rho)^3}\cdot\frac{\partial\bar\rho}{\partial\theta_3} + \frac{\partial\bar\rho}{\partial\theta_3}\cdot\frac{1}{(1+\bar\rho)^2})
+\end{align}
+$$
+
+redistributing once more
+
+$$
+\begin{align}
+	\tag{15.6}
+	= -\frac{\theta_4 - \theta_1}{(1+\bar\rho)^2}\cdot(x - \bar{\theta_2})\cdot\ln(10)\cdot\frac{\partial\bar\rho}{\partial\theta_3}\cdot(1 - \frac{2\bar\rho}{1+\bar\rho})
+\end{align}
+$$
+
+</details>
+
+### Derivative: $\frac{\partial}{\partial \theta_3}[\frac{\partial f}{\partial\theta_4}]$
+
+$$
+\begin{align}
+	\tag{16}
+	\frac{\partial^2 f}{\partial\theta_3\partial\theta_4} = - \frac{(x - \bar\theta_2)\cdot\ln(10)\cdot\bar\rho}{(1+\bar\rho)^2}
+\end{align}
+$$
+
+<details><summary>proof</summary>
+
+$$
+\begin{align}
+	\tag{16.1}
+	\frac{\partial^2 f}{\partial \theta_3\partial\theta_4}=\frac{\partial}{\partial \theta_3}[\frac{\partial f}{\partial \theta_4}]
+\end{align}
+$$
+
+by equation (7)
+
+$$
+\begin{align}
+	\tag{16.2}
+	= \frac{\partial}{\partial \theta_3}[\frac{1}{1 + \bar{\rho}}]
+\end{align}
+$$
+
+By the power rule and chain rule
+
+$$
+\begin{align}
+	\tag{16.3}
+	= \frac{1}{(1+\bar\rho)^2}\frac{\partial\bar\rho}{\partial \theta_3}
+\end{align}
+$$
+
+$$
+\begin{align}
+	\tag{16.4}
+	= - \frac{(x - \bar\theta_2)\cdot\ln(10)\cdot\bar\rho}{(1+\bar\rho)^2}
+\end{align}
+$$
+
+</details>
+
+### Derivative: $\frac{\partial}{\partial \theta_4}[\frac{\partial f}{\partial\theta_4}]$
+
+
+$$
+\begin{align}
+	\tag{17}
+	\frac{\partial^2 f}{\partial\theta_4^2} = 0
+\end{align}
+$$
+
+<details><summary>proof</summary>
+
+$$
+\begin{align}
+	\tag{16.1}
+	\frac{\partial^2 f}{\partial \theta_4^2}=\frac{\partial}{\partial \theta_4}[\frac{\partial f}{\partial \theta_4}]
+\end{align}
+$$
+
+by equation (7)
+
+$$
+\begin{align}
+	\tag{16.2}
+	= \frac{\partial}{\partial \theta_4}[\frac{1}{1 + \bar{\rho}}]
+\end{align}
+$$
+
+Since there is no $\theta_4$, the terms are treated as constants
+
+$$
+\begin{align}
+	\tag{16.3}
+	= 0
+\end{align}
+$$
 
 </details>
