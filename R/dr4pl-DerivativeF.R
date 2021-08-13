@@ -47,8 +47,8 @@ DerivativeF.dr4pl_theta <- function(object, x) {
 
   # Check whether return values are appropriate
   if(anyNA(deriv.f.theta)) {
-
-    stop("Some of the derivative values are NA's.")
+    abort(glue("Some of the derivative values are NA's.\n",
+               "check values: {glue_collapse(x[Reduce(`|`, lapply(deriv.f.theta, is.na))], sep = ', ')}"))
   }
 
   return(deriv.f.theta)
@@ -96,7 +96,8 @@ DerivativeF.dr4pl_log10 <- function(object, x) {
   # Check whether return values are appropriate
 
   if(anyNA(deriv.f.theta))
-    stop("Some of the derivative values are NA's.")
+    abort(glue("Some of the derivative values are NA's.\n",
+               "check values: {glue_collapse(x[Reduce(`|`, lapply(deriv.f.theta, is.na))], sep = ', ')}"))
 
   return(deriv.f.theta)
 }

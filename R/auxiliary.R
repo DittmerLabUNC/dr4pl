@@ -79,8 +79,10 @@ gof.dr4pl <- function(object, n.signif.digit = 4) {
   # Check whether function arguments are appropriate
   if(n <= 4) {
 
-    stop("The number of dose levels should be larger than four to perform the
-         goodness-of-fit test for the 4PL models.")
+    abort(
+      glue("The number of dose levels should be larger than",
+           "four to perform the goodness-of-fit test for the 4PL models.")
+      )
   }
 
   levels.x.sorted <- sort(unique(x))
@@ -99,8 +101,10 @@ gof.dr4pl <- function(object, n.signif.digit = 4) {
 
   if(any(n.obs.per.dose <= 1)) {
 
-    stop("There should be more than one observation for each dose level to perform
-         the goodness-of-fit test.")
+    abort(
+      glue("There should be more than one observation for each",
+           " dose level to performthe goodness-of-fit test.")
+      )
   }
 
   y.bar.rep <- rep(y.bar, times = n.obs.per.dose)
@@ -156,14 +160,15 @@ gof.dr4pl <- function(object, n.signif.digit = 4) {
 IC <- function(object, inhib.percent) {
 
   ### Check whether function arguments are appropriate
-  if(class(object) != "dr4pl") {
+  if(!inherits(object,"dr4pl")) {
 
-    stop("The object for which the IC values are obtained should be of the class
-         \"dr4pl\".")
+    abort(
+      glue('The object for which the IC values are obtained should',
+           ' be of the class "dr4pl".'))
   }
   if(any(inhib.percent <= 0|inhib.percent >= 100)) {
 
-    stop("Inhibited percentages should be between 0 and 100.")
+    abort("Inhibited percentages should be between 0 and 100.")
   }
 
   theta <- object$parameters

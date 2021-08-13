@@ -52,8 +52,7 @@ mold_constr.dr4pl_theta_limits <- function(object, trend = "auto") {
   #Impose constraints on upper limit and or lower limit
   #"upperl" and "lowerl"
   if(any(upperl<lowerl)) {
-    stop("upperl must be greater than lowerl\n",
-         print_output(const[upperl<lowerl,]))
+    abort(glue("upperl must be greater than lowerl\n{print_output(const[upperl<lowerl,]}"))
   }
   if(!is.infinite(upperl[1])){
     constr.mat <- rbind(constr.mat, matrix(c(-1, 0, 0, 0), nrow = 1, ncol = 4))

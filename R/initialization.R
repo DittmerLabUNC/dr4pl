@@ -34,7 +34,7 @@ FindHillBounds <- function(x, y, theta,
   # Check whether function arguments are appropriate.
   if(length(x) != length(y)) {
 
-    stop("The numbers of dose levels and responses should be the same.")
+    abort("The numbers of dose levels and responses should be the same.")
   }
 
   n <- length(x)  # Number of observations in data
@@ -270,21 +270,19 @@ FindInitialParms <- function(x, y,
   ### Check whether function arguments are appropriate.
   if(length(x) == 0 || length(y) == 0 || length(x) != length(y)) {
 
-    stop("The same numbers of dose and response values should be supplied.")
+    abort("The same numbers of dose and response values should be supplied.")
   }
   if(!is.element(trend, types.trend)) {
 
-    stop("The type of a dose-response curve should be one of \"auto\", \"decreasing\"
-         and \"increasing\".")
+    abort('The type of a dose-response curve should be one of "auto", "decreasing" and "increasing".')
   }
   if(!is.element(method.init, types.method.init)) {
 
-    stop("The initialization method name should be one of \"logistic\" and \"Mead\".")
+    abort('The initialization method name should be one of "logistic" and "Mead".')
   }
   if(!(is.null(method.robust)||is.element(method.robust, types.method.robust))) { #Should add depricated warning for NULL argument?
 
-    stop("The robust estimation method should be one of \"squared\", \"absolute\",
-         \"Huber\" or \"Tukey\".")
+    abort('The robust estimation method should be one of "squared", "absolute", "Huber" or "Tukey".')
   }
   ### Set the upper and lower asymptotes
   y.range <- diff(range(y))
@@ -344,8 +342,7 @@ FindInitialParms <- function(x, y,
 
     if(nrow(theta.mat) == 0) {
 
-      stop("The logistic method is not applicable for the input data. Please try
-           Mead's method instead.")
+      abort("The logistic method is not applicable for the input data. Please try Mead's method instead.")
     }
 
     loss.fcn <- ErrFcn(method.robust)
@@ -420,8 +417,7 @@ FindInitialParms <- function(x, y,
 
     if(nrow(theta.mat) == 0) {
 
-      stop("Mead's method is not applicable for the inupt data. Please try
-           the logistic method instead.")
+      abort("Mead's method is not applicable for the inupt data. Please try the logistic method instead.")
     }
 
     loss.fcn <- ErrFcn(method.robust)

@@ -2,7 +2,7 @@
 
 #' @name dr4pl-param
 #' @title Constructor for dr4pl theta parameter
-#' @description As of version 2.x.x, dr4pl will
+#' @description As of version 2.0.0, dr4pl will
 #' require the theta parameter to be made by this
 #' function. This is to ensure the user is explicit
 #' about what their parameter is, and what is being
@@ -37,6 +37,7 @@
 #' then parameter non-NA values will be replaced in the appropriate
 #' dr4pl parameter estimates for the purpose of said function.
 #' @return an object of class `"dr4pl_param"`
+#' @aliases dr4pl_param dr4pl_theta
 #' @export
 dr4pl_theta <- function(theta_1 = NA,
                         theta_2 = NA,
@@ -99,9 +100,12 @@ new_dr4pl_log10 <- function(x) new_dr4pl_param(x, type = "dr4pl_log10")
 
 as_dr4pl_param <- function(x, ...) UseMethod("as_dr4pl_param")
 as_dr4pl_param.numeric <- function(x, allow.NA = F, ...) {
-  warning('A numeric object is being coerced to "dr4pl_param" object.',
-          '`theta_2` is assumed to be in linear space. Please use',
-          ' `dr4pl_theta()` to construct the theta parameter.', call. = F)
+  warn(glue('A numeric object is being coerced to a "dr4pl_param" object.',
+            '`theta_2` is assumed to be in linear space. Please use ',
+            '`dr4pl_theta()` to construct the theta parameter.'), 
+       class = "dr4pl_param_warn",
+       .frequency = "regularly",
+       .frequency_id = "dr4pl_param_warn_numeric", x = x)
   x <- replace_theta(dr4pl_theta(), x)
   new_dr4pl_param(x, type = "dr4pl_theta", allow.NA = allow.NA)
 }
@@ -146,9 +150,9 @@ param_names.dr4pl_param <- function(theta) {
 param_names.numeric <- param_names.dr4pl_param
 param_names.dr4pl_log10 <- function(theta) {
   if(is.na(theta[3])||theta[3]<=0) {
-    c("UpperLimit", "Log(IC50)", "Slope", "LowerLimit")
+    c("UpperLimit", "Log10(IC50)", "Slope", "LowerLimit")
   } else {
-    c("UpperLimit", "Log(EC50)", "Slope", "LowerLimit")
+    c("UpperLimit", "Log10(EC50)", "Slope", "LowerLimit")
   }
 }
 
@@ -176,7 +180,7 @@ print.dr4pl_param <- function(x){
 
 valid_dr4pl_param <- function(theta, allow.NA = FALSE) UseMethod("valid_dr4pl_param")
 valid_dr4pl_param.numeric <- function(theta, allow.NA = FALSE) {
-  stop("Numeric passed to `theta` argument. Please either construct theta with `dr4pl_theta` or extract it from a `dr4pl` object.")
+  abort("Numeric passed to `theta` argument. Please either construct theta with `dr4pl_theta` or extract it from a `dr4pl` object.")
 }
 
 valid_dr4pl_param.dr4pl_param <- function(theta, allow.NA = FALSE) {

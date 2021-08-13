@@ -71,8 +71,9 @@ ErrFcn <- function(method.robust) {
   if(!(is.null(method.robust)||method.robust == "absolute"||method.robust == "Huber"||
      method.robust == "Tukey"||method.robust == "squared")) {
 
-    stop("The robust estimation method should be one of \"squared\", \"absolute\",
-         \"Huber\" or \"Tukey\".")
+    abort(
+      glue('The robust estimation method should be one of "squared",',
+           '"absolute","Huber\" or "Tukey".'))
   }
 
   loss.fcn <- c()
@@ -92,11 +93,11 @@ ErrFcn <- function(method.robust) {
     ### Check whether function arguments are appropriate.
     if(length(retheta) != 4) {
 
-      stop("The number of parameters is not 4.")
+      abort("The number of parameters is not 4.")
     }
     if(length(x) != length(y)) {
 
-      stop("The numbers of dose levels and responses should be the same.")
+      abort("The numbers of dose levels and responses should be the same.")
     }
 
     n <- length(y)
@@ -104,7 +105,7 @@ ErrFcn <- function(method.robust) {
 
     if(anyNA(f)) {
 
-      stop("Some of the evaluated function values are NA's.")
+      abort("Some of the evaluated function values are NA's.")
     }
 
     return(sum(loss.fcn(y - f))/n)
