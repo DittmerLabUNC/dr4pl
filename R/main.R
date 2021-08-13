@@ -9,6 +9,8 @@
 #' @import tensor
 #' @importFrom Matrix nearPD
 #' @importFrom Rdpack reprompt
+#' @importFrom rlang `!!` eval_tidy `%||%` enquo abort warn as_label
+#' @importFrom glue glue glue_collapse
 NULL
 
 #' @title Fitting 4 Parameter Logistic (4PL) models to dose-response data.
@@ -129,7 +131,7 @@ dr4pl.formula <- function(formula,
   # Currently only one variable for doses is allowed.
   if(ncol(mm)>2) {
 
-    stop("Only one indepedent variable should be specified for doses.")
+    abort("Only one indepedent variable should be specified for doses.")
   }
 
   # Dose-response models do not have intercepts.
@@ -174,8 +176,8 @@ dr4pl.data.frame <- function(data,
                           upperl = NULL,
                           lowerl = NULL,
                           ...) {
-  dose <- eval(substitute(dose),data)
-  response <- eval(substitute(response),data)
+  dose <- eval_tidy(!!enquo(dose),data)
+  response <- eval_tidy(!!enquo(response),data)
   obj <- dr4pl.default(dose = dose,
                        response = response,
                        init.parm = init.parm,
@@ -255,28 +257,31 @@ dr4pl.default <- function(dose,
   ### Check errors in functions arguments
   if(!is.numeric(dose)||!is.numeric(response)) {
 
-    stop("Both doses and responses should be numeric.")
+    abort(glue("Both doses and responses should be numeric.\n",
+               "[if(!is.numeric(dose)){report_class(dose)}]",
+               "[if(!is.numeric(response)){report_class(response)}]",
+               .open = "[",.close = "]"))
   }
   if(any(dose<0)) {
 
-    stop("Dose levels should be nonnegative.")
+    abort("Dose levels should be nonnegative.")
   }
   if(length(dose) == 0 || length(response) == 0 || length(dose) != length(response)) {
 
-    stop("The same numbers of dose and response values should be supplied.")
+    abort("The same numbers of dose and response values should be supplied.")
   }
   if(!is.element(method.init, types.method.init)) {
 
-    stop("The initialization method name should be one of \"logistic\" and \"Mead\".")
+    abort('The initialization method name should be one of: "logistic" and "Mead".')
   }
   if(!is.element(method.optim, types.method.optim)) {
 
-    stop("The optimization method name should be one of \"Nelder-Mead\", \"BFGS\",
-         \"CG\", \"L-BFGS-B\" and \"SANN\".")
+    abort('The optimization method name should be one of "Nelder-Mead", "BFGS",
+         "CG", "L-BFGS-B" and "SANN".')
   }
   if(!is.element(trend, types.trend)) {
 
-    stop("The type of the \"trend\" parameter should be one of \"auto\", \"decreasing\" and \"increasing\".")
+    abort('The type of the "trend" parameter should be one of: "auto", "decreasing" and "increasing".')
   }
   
   init.parm <- as_dr4pl_param(init.parm, allow.NA = T)
@@ -324,7 +329,7 @@ dr4pl.default <- function(dose,
       method.robust.new <- "Tukey"
     } else {
 
-      stop("Convergence failure happened but no resolution could be found.")
+      abort("Convergence failure happened but no resolution could be found.")
     }
 
     n <- obj$sample.size  # Number of data points
