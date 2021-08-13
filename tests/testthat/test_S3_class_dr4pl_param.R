@@ -20,8 +20,8 @@ test_that("dr4pl_theta() posses correct names/attributes", {
   expect_equal(attr(dr4pl_theta(theta_3 = .3), "param_info"), c("UpperLimit","EC50", "Slope", "LowerLimit"))
   #theta log10
   expect_equal(names(theta_log), c("theta_1","theta_2","theta_3","theta_4"))
-  expect_equal(attr(theta_log, "param_info"), c("UpperLimit","Log(IC50)", "Slope", "LowerLimit"))
-  expect_equal(attr(dr4pl_theta(theta_3 = .3, isLog10 = T), "param_info"), c("UpperLimit","Log(EC50)", "Slope", "LowerLimit"))
+  expect_equal(attr(theta_log, "param_info"), c("UpperLimit","Log10(IC50)", "Slope", "LowerLimit"))
+  expect_equal(attr(dr4pl_theta(theta_3 = .3, isLog10 = T), "param_info"), c("UpperLimit","Log10(EC50)", "Slope", "LowerLimit"))
 })
 
 test_that("dr4pl_theta() throws expected errors", {
@@ -44,7 +44,9 @@ test_that("dr4pl:::new_dr4pl_param throws expected errors", {
 
 
 test_that("`init.parm` can take named numeric", {
-  expect_warning(dr4pl(Response~Dose, sample_data_1, init.parm = c(theta_4 = 0)), regexp =  "A numeric object is being coerced to \"dr4pl_param\" object")
+  #ensure sentinel value is available to print message
+  assign("dr4pl_param_warn_numeric", NULL, envir = rlang:::warning_freq_env)
+  expect_warning(dr4pl(Response~Dose, sample_data_1, init.parm = c(theta_4 = 0)), regexp =  "A numeric object is being coerced to a \"dr4pl_param\" object")
   expect_error(dr4pl(Response~Dose, sample_data_1, init.parm = list(theta_4 = 0)), "no applicable method")
 })
 

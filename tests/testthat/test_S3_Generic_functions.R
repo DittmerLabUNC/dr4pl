@@ -51,8 +51,8 @@ test_that("MeanResponse Identical Regardless of S3 class", {
   expect_equal(MeanResponse(theta, obj$data$Dose), mr)
   expect_equal(MeanResponse(theta_log, obj$data$Dose), mr)
   expect_equal(MeanResponse(as.numeric(theta), obj$data$Dose), mr)
-  expect_error(suppressWarnings(MeanResponse(obj, c(theta_4 = 0))), "`dr4pl_param` cannot of NA values")
-  expect_error(MeanResponse(obj, dr4pl_theta(theta_4 = 0)), "`dr4pl_param` cannot of NA values")
+  expect_error(suppressWarnings(MeanResponse(obj, c(theta_4 = 0))), "`dr4pl_param` cannot have NA values")
+  expect_error(MeanResponse(obj, dr4pl_theta(theta_4 = 0)), "`dr4pl_param` cannot have NA values")
 })
 
 test_that("S3 vcov works", {

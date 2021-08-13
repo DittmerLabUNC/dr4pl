@@ -27,11 +27,11 @@ test_that("Error messages are correctly drawn", {
   expect_error(dr4pl(y ~ x,
                      data = data.test,
                      method.init = "abc"),
-               "The initialization method name should be one of \"logistic\" and \"Mead\".")
+               "The initialization method name should be one of: \"logistic\" and \"Mead\".")
   expect_error(dr4pl(y ~ x,
                      data = data.test,
                      trend = "abc"),
-               "The type of the \"trend\" parameter should be one of \"auto\", \"decreasing\" and \"increasing\".")
+               "The type of the \"trend\" parameter should be one of: \"auto\", \"decreasing\" and \"increasing\".")
   data.test$x[1] <- -1
   expect_error(dr4pl(y ~ x,
                      data = data.test),
