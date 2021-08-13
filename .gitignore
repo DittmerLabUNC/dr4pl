@@ -9,3 +9,5 @@ packrat/src/
 man/*
 inst/doc
 Test.rmd
+/doc/
+/Meta/
