@@ -16,6 +16,7 @@ URL: https://bitbucket.org/dittmerlab/dr4pl
 BugReports: https://bitbucket.org/dittmerlab/dr4pl/issues?status=new&status=open
 RdMacros: Rdpack
 RoxygenNote: 7.1.1
+Encoding: UTF-8
 Imports:
     ggplot2,
     Matrix,
