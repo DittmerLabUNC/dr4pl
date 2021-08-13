@@ -1,27 +1,9 @@
 
 # Utility functions
 
-# utility rehash of if null do take other value.
-`%||%` <- function(lhs, rhs) if (is.null(lhs)) rhs else lhs
-
 # if lhs is null, take rhs, if not null, coerce lhs to a dr4pl_theta with rhs as reference.
 `%theta%` <- function(lhs, rhs) if(is.null(lhs)) rhs else as_dr4pl_param(lhs, allow.NA = F)
 
-# # simple magrittr pipe rehash
-# `%>%` <- function(lhs, rhs) {
-#   lhs <- substitute(lhs)
-#   rhs <- substitute(rhs)
-#   new_call <- substitute(r(l), list(r = rhs[[1]], l = lhs))
-#   new_call[names(rhs[-1])] <- rhs[-1]
-#   eval(new_call, envir = parent.frame())
-# }
-# You may see:
-# theta <- theta %theta% coef(object) %>% ParmToLog()
-#as a one-liner. Essentially, if theta is null, use
-# coef(object) and then convert to ParmToLog()
-# if theta is not null, attempt to replace
-# theta values in coef(object) and then convert
-# to ParmToLog()
 
 replace_theta <- function(x, replace) {
   repl_nm <- deparse(substitute(replace))
@@ -30,19 +12,18 @@ replace_theta <- function(x, replace) {
     r_nms <- names(replace)
     abortifnot(
       all(r_nms%in%x_nms),
-      paste0(
-        "Cannot replace named argument ",paste0('`',setdiff(r_nms, x_nms),'`', collapse = ", "),
-        " with any of the following names:\n",
-        "\t", paste0("`",x_nms,"`", collapse = ", "),
-        "\nDo you have a typo?"
-      )
+      glue("Cannot replace named argument ",
+           glue_collapse(glue("`{setdiff(r_nms, x_nms)}`"), sep = ", "),
+           " with any of the following names:\n\t",
+           glue_collapse(glue("`{x_nms}`"), sep = ", "),
+           "\nDo you have a typo?")
     )
     lgl <- x_nms %in% r_nms[!r_nms %in% names(replace)[is.na(replace)]]
     return(replace(x, lgl, replace[x_nms[lgl]]))
   } else if (length(replace)==4) {
     return(replace)
   } else if (!is.null(replace)){
-    warning(paste0(repl_nm, " is niether length 4 or named. Using defaults:\n", print_output(x)), call. = F)
+    warn(glue("{repl_nm} is niether length 4 or named. Using defaults:\n{print_output(x)}"),)
   }
   return(x)
 }
@@ -76,9 +57,10 @@ is_positive_semi_definite <- function(x, tol = 1e-08) {
 
 
 abortifnot <- function(expr, msg = NULL) {
-  msg <- msg %||% paste0("expression `", deparse(substitute(expr)),"` was not TRUE")
-  if(!expr)
-    stop(msg, call. = F)
+  expr_quo <- enquo(expr)
+  msg <- msg %||% glue('expression `{as_label(expr_quo)}` was not TRUE')
+  if(!eval_tidy(expr_quo))
+    abort(msg)
 }
 
 print_output <- function(x, ...) {
@@ -89,12 +71,14 @@ print_output <- function(x, ...) {
 check_feasible_constraints <- function(theta, mat, vec) {
   res <- mat%*%theta<vec
   if(any(res)) {
-    stop(
-      "Initial parameter values are not in the interior of the feasible region.\n",
-      "Estimated Parameters:\n",
-      print_output(theta),
-      "\nFailed Constraints:\n",
-      stop_constr_msg(theta, mat[res,, drop = F], vec[res]), call. = F
+    abort(
+      glue(
+        "Initial parameter values are not in the interior of the feasible region.\n",
+        "Estimated Parameters:\n",
+        print_output(theta),
+        "\nFailed Constraints:\n",
+        stop_constr_msg(theta, mat[res,, drop = F], vec[res])
+      ), class = "dr4pl_infeasible_constraints"
     )
   }
 }
@@ -134,34 +118,7 @@ weave_signs <- function(x, signs) {
   paste(x ,collapse = " ")
 }
 
-# constr_error_msg(c(50000, 10, -1, 500), c(1,0,0,-1), 40)
-#
-#
-# stop_constr_msg(c(50000, 10, -1, 500), matrix(rbind(c(2, 0, 0, -1),
-#                                                       c(0, 1, 0, 0),
-#                                                       c(0, -2, 0, 0),
-#                                                       c(0, 0, 1, 0),
-#                                                       c(0, 0, -1, 0)),
-#                                                 nrow = 5,
-#                                                 ncol = 4), c(0, 40, -40, -10, 10))  %>%
-#   stop()
 
-# #' @title P_hat
-# #' @param obj a dr4pl object
-# P_hat <- function(obj, log10 = T) {
-#   parm <- if(log10) ParmToLog(coef(obj)) else LogToParm(coef(obj))
-#   print(parm)
-#   F. <- DerivativeF(parm, obj$data$Dose)
-#   F. %*% MASS::ginv(t(F.)%*%F.) %*% t(F.)
-#   # C_hat <- vcov.dr4pl(obj, coef(obj), use.Hessian = F)
-#   # F.%*%C_hat%*%t(F.)
-# }
-#
-# #' @title dr4pl-cooks.distance
-# #' @param model a dr4pl object
-# cooks.distance.dr4pl <- function(model, ...) {
-#   hatVal <- diag(P_hat(model))
-#   resid <- residuals(model)
-#   mse <- sum((resid^2)^2)/(model$sample.size - 4)
-#   (residuals(model)^2) * (hatVal/((1-hatVal)^2)/(4 * mse))
-# }
+report_class <- function(x) {
+  glue("{as_label(enquo(x))}: <{glue_collapse(class(x), sep = '/')}>")
+}
