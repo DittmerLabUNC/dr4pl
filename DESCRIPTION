@@ -2,9 +2,10 @@ Package: dr4pl
 Type: Package
 Date: 2021-07-06
 Title: Dose Response Data Analysis using the 4 Parameter Logistic (4pl) Model
-Version: 1.1.11.9001
+Version: 2.0.0
 Depends: R (>= 3.1.0)
 Authors@R: c(person("Justin T.", "Landis", rol = c("aut", "cre"), email = "jtlandis314@gmail.com"),
+             person("Alice", "Peng", role = "cre", email = "alice98@live.unc.edu"),
              person("Hyowon", "An", role = "aut", email = "ahwbest@gmail.com"),
              person("Aubrey G.", "Bailey", rol = "aut", email = "aubreybailey@gmail.com"),
              person("Dirk P.", "Dittmer", rol = "aut", email = "dirk_dittmer@med.unc.edu"),
