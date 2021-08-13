@@ -10,6 +10,12 @@ knitr::opts_chunk$set(
   comment = "#>"
 )
 ```
+
+```{r, include = F}
+assign("dr4pl_param_warn_numeric", NULL, envir = rlang:::warning_freq_env)
+```
+
+
 #build status:
 
 [![Build Status](https://travis-ci.org/aubreybailey/dr4pl.svg?branch=master)](https://travis-ci.org/aubreybailey/dr4pl)
@@ -61,3 +67,73 @@ plot(b)
 ```{r}
 summary(b)
 ```
+
+## Updates
+
+With the release of `dr4pl (>= 2.0.0)`, `dr4pl` is getting a few quality improvements as well as more accurate confidence intervals. First and foremost, prior to `dr4pl (>= 2.0.0)`, `dr4pl` possessed an error in the second derivative of the model function with respects to `(theta_3)^2`. This has been corrected and a new vignette "dr4pl_derivatives" exists showing how each derivative was calculated for this package.
+
+The `parameters` field of the `dr4pl` object has changed. This field will now have an object inheriting from `dr4pl_param` S3 class. This is likely the biggest change as a lot of internals now dispatch on this object. The primary function of this object is to track if the `theta_2` parameter is in the log10 space. Users were often confused as to which parameter estimate they were looking at, to remedy this, when printing the object, it will explicitly tell you the type.
+
+```{r}
+obj <- dr4pl(Response~Dose, sample_data_3)
+coef(obj)
+```
+
+For backwards compatibility, `dr4pl` always stores the `dr4pl_theta` version of the `dr4pl_param` object. The user can change the state of the parameter with the `ParmToLog()` and `LogToParm()` functions.
+
+```{r}
+ParmToLog(coef(obj))
+```
+
+`dr4pl`'s convention was to always report the values in linear space (even if the Confidence Intervals reflected the log10 parameter), but this understandably so only increased confusion around how the values were calculated. To remedy this, various S3 functions that dispatch with `dr4pl` have an optional `theta` argument in which you can force a calculation on a parameter set. To stay somewhat backwards compatible, `dr4pl` will use the `log10` space by default since parameters are always estimated in that space.
+
+```{r}
+summary(obj) #uses log10 space by default
+summary(obj, theta = coef(obj)) #grab linear space of dr4pl_param
+```
+
+Since the `dr4pl_param` object's displayed names may change, the user is able to programmatically select elements with `r paste0('theta_', 1:4)` or by integer index.
+
+```{r}
+ParmToLog(coef(obj))["theta_2"]
+coef(obj)[2]
+```
+
+
+`dr4pl` now imports the `rlang` package to allow for tidy evaluation when using `dr4pl.data.frame`. This is not a major dependency as `dr4pl` already imports `ggplot2` which imports `rlang`. 
+
+```{r}
+dr4pl(sample_data_3, dose = Dose, response = Response) 
+dr4pl(sample_data_3, dose = Dose/100000, response = Response) 
+```
+
+Prior to `dr4pl (>= 2.0.0)`, users were required to specify a limit for each parameter even if they wanted to only constrain one. Now the users can supply a named numeric vector for ease of use.
+
+```{r}
+dr4pl(sample_data_1, dose = Dose, response = Response, lowerl = c(theta_4 = 0)) #make lowerlimit positive 
+```
+
+In addition, users will receive a more helpful error message if they ever attempt to constrain the fit with `upperl` and `lowerl`.
+
+```{r, error=TRUE}
+dr4pl(Response~Dose, sample_data_4, lowerl = c(theta_4 = 0)) #make lowerlimit positive 
+```
+
+You may also pass a named numeric vector to `init.parm`, but you will also receive a warning message as `init.parm` expects a `dr4pl_param` object constructed from `dr4pl_theta()`. This warning will only appear every 8 hours though.
+
+```{r}
+dr4pl(Response~Dose, sample_data_4, init.parm = c(theta_4 = 0.1),lowerl = c(theta_4 = 0))
+```
+
+`dr4pl_theta()` function allows the user to specify if the object is in log10 space or not:
+
+```{r}
+parm_lin <- dr4pl_theta(theta_2 = 2)
+parm_log <- dr4pl_theta(theta_2 = 2, isLog10 = T)
+
+parm_lin
+parm_log
+
+identical(parm_lin, LogToParm(parm_log))
+```
+

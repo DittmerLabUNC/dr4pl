@@ -30,10 +30,10 @@ Hessian.dr4pl_theta <- function(theta, x, y) {
   second.deriv.f[1, 3, ] <- deriv.eta.3/(1+eta)^2
   second.deriv.f[1, 4, ] <- 0
 
-  second.deriv.f[2, 2, ] <- (theta.3*(theta.4 - theta.1))/(theta.2^2*(1 + eta)^3)*
-    (theta.2*(1 - eta)*deriv.eta.2 - eta*(1 + eta))
-  second.deriv.f[2, 3, ] <- (theta.4 - theta.1)/(theta.2*(1 + eta)^3)*
-    (eta*(1 + eta) + theta.3*(1 - eta)*deriv.eta.3)
+  second.deriv.f[2, 2, ] <- -((eta*theta.3*(theta.4-theta.1))/((theta.2^2)*(1+eta)^2))*
+                              (1+theta.3-(2*theta.3*eta/(1+eta)))
+  second.deriv.f[2, 3, ] <- (((theta.4-theta.1)*eta)/(theta.2*((1+eta)^2))) *
+                              (1 + theta.3*log(x/theta.2) - ((2*theta.3*deriv.eta.3)/(1+eta)))
   second.deriv.f[2, 4, ] <- theta.3/theta.2*eta/(1 + eta)^2
 
   second.deriv.f[3, 3, ] <- - (((log(x/theta.2)^2)*(theta.4-theta.1)*eta)/((1+eta)^2))*(1-(2*eta/(1+eta)))

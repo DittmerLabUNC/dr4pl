@@ -9,7 +9,7 @@
 #' @import tensor
 #' @importFrom Matrix nearPD
 #' @importFrom Rdpack reprompt
-#' @importFrom rlang `!!` eval_tidy `%||%` enquo abort warn as_label
+#' @importFrom rlang eval_tidy `%||%` enquo abort warn as_label
 #' @importFrom glue glue glue_collapse
 NULL
 
@@ -176,8 +176,8 @@ dr4pl.data.frame <- function(data,
                           upperl = NULL,
                           lowerl = NULL,
                           ...) {
-  dose <- eval_tidy(!!enquo(dose),data)
-  response <- eval_tidy(!!enquo(response),data)
+  dose <- eval_tidy(enquo(dose),data)
+  response <- eval_tidy(enquo(response),data)
   obj <- dr4pl.default(dose = dose,
                        response = response,
                        init.parm = init.parm,
