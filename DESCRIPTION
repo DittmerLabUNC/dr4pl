@@ -22,7 +22,9 @@ Imports:
     Matrix,
     tensor,
     Rdpack,
-    generics
+    generics,
+    rlang,
+    glue
 Suggests: 
     drc,
     devtools,
