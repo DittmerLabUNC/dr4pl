@@ -5,7 +5,7 @@
 `%||%` <- function(lhs, rhs) if (is.null(lhs)) rhs else lhs
 
 # if lhs is null, take rhs, if not null, coerce lhs to a dr4pl_theta with rhs as reference.
-`%theta%` <- function(lhs, rhs) if(is.null(lhs)) rhs else as_dr4pl_param(lhs, allow.NA = T)
+`%theta%` <- function(lhs, rhs) if(is.null(lhs)) rhs else as_dr4pl_param(lhs, allow.NA = F)
 
 # # simple magrittr pipe rehash
 # `%>%` <- function(lhs, rhs) {
@@ -37,7 +37,7 @@ replace_theta <- function(x, replace) {
         "\nDo you have a typo?"
       )
     )
-    lgl <- x_nms %in% r_nms[!r_nms %in% names(replace)[is.na(replace)]] 
+    lgl <- x_nms %in% r_nms[!r_nms %in% names(replace)[is.na(replace)]]
     return(replace(x, lgl, replace[x_nms[lgl]]))
   } else if (length(replace)==4) {
     return(replace)
@@ -156,7 +156,7 @@ weave_signs <- function(x, signs) {
 #   # C_hat <- vcov.dr4pl(obj, coef(obj), use.Hessian = F)
 #   # F.%*%C_hat%*%t(F.)
 # }
-# 
+#
 # #' @title dr4pl-cooks.distance
 # #' @param model a dr4pl object
 # cooks.distance.dr4pl <- function(model, ...) {

@@ -56,7 +56,7 @@ DerivativeF.dr4pl_theta <- function(object, x) {
 
 
 
-#' @rdname DerivativeF
+# @rdname DerivativeF
 DerivativeF.dr4pl_log10 <- function(object, x) {
 
   #cannot simply multiply by theta[2] because sometimes theta[2] in linear space

@@ -5,8 +5,7 @@ output: md_document
 # dr4pl 2.0.0
 
 ## Main Reason for Major Update
-* A second derivative used in the Hessian Matrix has been updated to the correct value. Confidence intervals for `theta_3` should be more
-accurate as a result of the correction.
+* A second derivative used in the Hessian Matrix (with respects to `(theta_3)^2`) has been updated to the correct value. Confidence intervals for `theta_3` should be more accurate as a result of the correction.
 * dr4pl's internals have changed to help improve clarity and consistency of the code. With this change, the API associated with the `dr4pl` call and its arguments have changed slightly. Many dr4pl internal functions now dispatch on this new `dr4pl_param` class.
 
 ## General Changes
@@ -22,11 +21,11 @@ accurate as a result of the correction.
   * `residuals`
   * `summary`
   * `vcov`
-* You are no longer required to specify all 4 parameters when passing to arguments  `upperl` and `lowerl`. Specifying a named list/vector in the form on `lowerl = c(theta_2=.5, theta_4 = 0)`, will suffice.
+* You are no longer required to specify all 4 parameters when passing to arguments  `upperl` and `lowerl`. Specifying a named numeric vector in the form of `lowerl = c(theta_2=.5, theta_4 = 0)` will suffice.
 * More informative error messages have been included if initial parameter estimates are outside the specified constraints.
 
 ## Potentionally breaking changes
-* `confint.dr4pl` and `vcov.dr4pl`'s parm argument has been renamed to `theta` now works as intended has been renamed .
+* `confint.dr4pl` and `vcov.dr4pl`'s `parm` argument has been renamed to `theta` now works as intended.
 
 # dr4pl 1.1.9
 
