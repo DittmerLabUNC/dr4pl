@@ -35,6 +35,8 @@ addons:
       - r-cran-mgcv
       - r-cran-rcurl
       - r-cran-quantreg
+      - r-cran-rlang
+      - r-cran-glue
 before_deploy:
   - export RELEASE_PKG_FILE=$(ls dr4pl*.tar.gz)
   - echo "deploying $RELEASE_PKG_FILE to GitHub releases"

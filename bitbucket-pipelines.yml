@@ -36,7 +36,7 @@
            - apt-get install -y r-cran-mgcv
            - apt-get install -y r-cran-rcurl
            - apt-get install -y r-cran-quantreg
-           - R -e 'utils::install.packages(c("roxygen2","Rdpack","Matrix","tensor","generics","drc"))'
+           - R -e 'utils::install.packages(c("rlang","roxygen2","Rdpack","Matrix","tensor","generics","drc","glue"))'
            - cd /opt/atlassian/pipelines/agent/build
            - R -e 'devtools::document(roclets=c("rd", "collate", "namespace", "vignette"))'
            - R -e 'knitr::opts_chunk$set(fig.path="inst/image/");knitr::knit("README.Rmd")'
