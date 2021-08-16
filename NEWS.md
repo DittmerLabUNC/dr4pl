@@ -24,8 +24,6 @@ output: md_document
 * You are no longer required to specify all 4 parameters when passing to arguments  `upperl` and `lowerl`. Specifying a named numeric vector in the form of `lowerl = c(theta_2=.5, theta_4 = 0)` will suffice.
 * More informative error messages have been included if initial parameter estimates are outside the specified constraints.
 
-## Potentionally breaking changes
-
 
 # dr4pl 1.1.9
 
