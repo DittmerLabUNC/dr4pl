@@ -11,6 +11,7 @@
 #' @importFrom Rdpack reprompt
 #' @importFrom rlang eval_tidy `%||%` enquo abort warn as_label
 #' @importFrom glue glue glue_collapse
+#' @importFrom utils capture.output
 NULL
 
 #' @title Fitting 4 Parameter Logistic (4PL) models to dose-response data.
@@ -32,7 +33,8 @@ dr4pl <- function(...)  UseMethod("dr4pl")
 #' form 'response ~ dose' or as a data frame with response values in first
 #' column and dose values in second column.
 #' @param data Data frame containing variables in the model.
-#' @param init.parm Either Null or a Vector of initial parameters to be optimized in the model.
+#' @param init.parm Either a call to [dr4pl_theta], or a Vector of initial parameters
+#' to be optimized in the model.
 #' \itemize{
 #'   \item UpperLimit:  \eqn{\theta[1]}
 #'   \item IC50/EC50: \eqn{\theta[2]}
@@ -297,7 +299,8 @@ dr4pl.default <- function(dose,
                   use.Hessian = use.Hessian,
                   level = level,
                   upperl = upperl,
-                  lowerl = lowerl)
+                  lowerl = lowerl,
+                  ...)
 
   obj$call <- match.call()
   class(obj) <- "dr4pl"
@@ -423,6 +426,7 @@ dr4pl.default <- function(dose,
 #' @param level Confidence level to be used in Hill bounds computation.
 #' @param upperl upper limit to init.parm
 #' @param lowerl lower limit to init.parm
+#' @param ... Further arguments to be passed to \code{constrOptim}.
 #'
 #' @return List of final parameter estimates, name of robust estimation, loss value
 #' and so on.
@@ -435,7 +439,8 @@ dr4plEst <- function(dose, response,
                      use.Hessian,
                      level,
                      upperl,
-                     lowerl) {
+                     lowerl,
+                     ...) {
 
   convergence <- TRUE
   x <- dose  # Vector of dose values
@@ -470,7 +475,8 @@ dr4plEst <- function(dose, response,
                                method = method.optim,
                                hessian = TRUE,
                                x = x,
-                               y = y)
+                               y = y,
+                               ...)
 
     loss <- optim.dr4pl$value
     hessian <- optim.dr4pl$hessian
@@ -506,7 +512,8 @@ dr4plEst <- function(dose, response,
                                hessian = TRUE,
                                mu = tuning.barrier,
                                x = x,
-                               y = y)
+                               y = y,
+                               ...)
 
     loss <- optim.dr4pl$value
     hessian <- optim.dr4pl$hessian

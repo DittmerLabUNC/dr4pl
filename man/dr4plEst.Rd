@@ -15,7 +15,8 @@ dr4plEst(
   use.Hessian,
   level,
   upperl,
-  lowerl
+  lowerl,
+  ...
 )
 }
 \arguments{
@@ -54,6 +55,8 @@ gradient vector is used in the Hill bounds.}
 \item{upperl}{upper limit to init.parm}
 
 \item{lowerl}{lower limit to init.parm}
+
+\item{...}{Further arguments to be passed to \code{constrOptim}.}
 }
 \value{
 List of final parameter estimates, name of robust estimation, loss value

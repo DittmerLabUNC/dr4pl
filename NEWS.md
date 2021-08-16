@@ -15,17 +15,17 @@ output: md_document
   * `augment`
   * `calculate`
   * `residuals`
-* Many S3 methods that dispatch on a `dr4pl` object now have an optional `theta` argument. This can allow the user to specify a new `dr4pl_theta` object to evaluate in place of the theta parameter on the object. This applies to the following S3 generics:
+* Many S3 methods that dispatch on a `dr4pl` object now have an optional `parm` argument. This can allow the user to specify a new `dr4pl_theta` object to evaluate in place of the theta parameter on the object. This applies to the following S3 generics:
   * `calculate`
-  * `confint`
   * `residuals`
   * `summary`
   * `vcov`
+* `confint.dr4pl` and `vcov.dr4pl`'s `parm` argument now works as intended.
 * You are no longer required to specify all 4 parameters when passing to arguments  `upperl` and `lowerl`. Specifying a named numeric vector in the form of `lowerl = c(theta_2=.5, theta_4 = 0)` will suffice.
 * More informative error messages have been included if initial parameter estimates are outside the specified constraints.
 
 ## Potentionally breaking changes
-* `confint.dr4pl` and `vcov.dr4pl`'s `parm` argument has been renamed to `theta` now works as intended.
+
 
 # dr4pl 1.1.9
 

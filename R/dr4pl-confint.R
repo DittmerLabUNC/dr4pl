@@ -7,7 +7,7 @@
 #' @name confint.dr4pl
 #'
 #' @param object An object of the dr4pl class
-#' @param parm Parameters of a 4PL model
+#' @param parm parameters of the dr4pl object. Usually made with [dr4pl_theta]
 #' @param level Confidence level
 #' @param ... Other parameters to be passed to vcov
 #'
@@ -38,9 +38,9 @@
 #' \insertRef{Seber1989}{dr4pl}
 #'
 #' @export
-confint.dr4pl <- function(object, theta = NULL, level = 0.95, ...) {
+confint.dr4pl <- function(object, parm = NULL, level = 0.95, ...) {
   
-  theta <- theta %theta% ParmToLog(coef(object))
+  theta <- parm %theta% ParmToLog(coef(object))
   x <- object$data$Dose
   y <- object$data$Response
   calculate(theta, x, y, level = level, n = object$sample.size, ...)$ci.table

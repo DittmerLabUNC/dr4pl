@@ -10,18 +10,20 @@
 \usage{
 MeanResponse(...)
 
-\method{MeanResponse}{dr4pl}(dr4pl, theta = NULL)
+\method{MeanResponse}{dr4pl}(dr4pl, theta = NULL, ...)
 
-\method{MeanResponse}{numeric}(theta, x)
+\method{MeanResponse}{numeric}(theta, x, ...)
 
-\method{MeanResponse}{dr4pl_theta}(theta, x)
+\method{MeanResponse}{dr4pl_theta}(theta, x, ...)
 
-\method{MeanResponse}{dr4pl_log10}(theta, x)
+\method{MeanResponse}{dr4pl_log10}(theta, x, ...)
 }
 \arguments{
+\item{...}{arguments to be passed to S3 methods}
+
 \item{dr4pl}{dr4pl object}
 
-\item{theta}{Parameters of the 4PL model.}
+\item{theta}{Parameters of the dr4pl object. Usually made with [dr4pl_theta]}
 
 \item{x}{domain values for 4PL model. Values
 should always be passed to this function on the

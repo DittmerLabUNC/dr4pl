@@ -166,7 +166,7 @@ param_info <- function(theta) {
 }
 
 #' @export
-print.dr4pl_param <- function(x){
+print.dr4pl_param <- function(x, ...){
   txt <- mapply(FUN = function(nam, val){
     format(c(nam, as.character(val)), justify = "right")
   }, nam = param_info(x), val = x)

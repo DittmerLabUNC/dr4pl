@@ -68,7 +68,8 @@ column and dose values in second column.}
 
 \item{data}{Data frame containing variables in the model.}
 
-\item{init.parm}{Either Null or a Vector of initial parameters to be optimized in the model.
+\item{init.parm}{Either a call to [dr4pl_theta], or a Vector of initial parameters
+to be optimized in the model.
 \itemize{
   \item UpperLimit:  \eqn{\theta[1]}
   \item IC50/EC50: \eqn{\theta[2]}

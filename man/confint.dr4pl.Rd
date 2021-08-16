@@ -4,16 +4,16 @@
 \alias{confint.dr4pl}
 \title{Fit a 4 parameter logistic (4PL) model to dose-response data.}
 \usage{
-\method{confint}{dr4pl}(object, theta = NULL, level = 0.95, ...)
+\method{confint}{dr4pl}(object, parm = NULL, level = 0.95, ...)
 }
 \arguments{
 \item{object}{An object of the dr4pl class}
 
+\item{parm}{parameters of the dr4pl object. Usually made with [dr4pl_theta]}
+
 \item{level}{Confidence level}
 
 \item{...}{Other parameters to be passed to vcov}
-
-\item{parm}{Parameters of a 4PL model}
 }
 \value{
 A matrix of the confidence intervals in which each row represents a

@@ -49,6 +49,7 @@ gof <- function(object, ...) UseMethod('gof')
 #' @param object An object of the dr4pl class.
 #' @param n.signif.digit Number of significant digits after the decimal point to be
 #' printed. The default value is 4, but users can change the value on their own.
+#' @param ... dots for future extensions
 #'
 #' @return A list of results in the order of a F-statistic value, p-value and a
 #' degree of freedom.
@@ -62,11 +63,11 @@ gof <- function(object, ...) UseMethod('gof')
 #'
 #' @examples
 #' obj.dr4pl <- dr4pl(Response ~ Dose, data = sample_data_4)  # Fit a 4PL model to data
-#' gof.dr4pl(obj.dr4pl)  # Print the goodness-of-fit test results
+#' gof(obj.dr4pl)  # Print the goodness-of-fit test results
 #'
 #' @references \insertRef{Seber1989}{dr4pl}
 #' @export
-gof.dr4pl <- function(object, n.signif.digit = 4) {
+gof.dr4pl <- function(object, n.signif.digit = 4, ...) {
 
   x <- object$data$Dose  # Dose levels
   y <- object$data$Response  # Responses
@@ -183,7 +184,7 @@ IC <- function(object, inhib.percent) {
 
 #' Print the dr4pl object to screen.
 #'
-#' @param object a dr4pl object to be printed
+#' @param x a dr4pl object to be printed
 #' @param ... all normally printable arguments
 #'
 #' @examples
@@ -194,18 +195,18 @@ IC <- function(object, inhib.percent) {
 #' obj.dr4pl <- dr4pl(Response ~ Dose, data = sample_data_5)
 #' print(obj.dr4pl)
 #' @export
-print.dr4pl <- function(object, ...) {
+print.dr4pl <- function(x, ...) {
 
   cat("Call:\n")
-  print(object$call)
+  print(x$call)
 
   cat("\nCoefficients:\n")
-  print(object$parameters)
+  print(x$parameters)
 }
 
 #' Print the dr4pl object summary to screen.
 #'
-#' @param object a dr4pl object to be summarized
+#' @param x a dr4pl object to be summarized
 #' @param ... all normally printable arguments
 #'
 #' @examples
@@ -216,13 +217,13 @@ print.dr4pl <- function(object, ...) {
 #' dr4pl.7 <- dr4pl(Response ~ Dose, data = sample_data_7)
 #' print(summary(dr4pl.7))
 #' @export
-print.summary.dr4pl <- function(object, ...) {
+print.summary.dr4pl <- function(x, ...) {
 
   cat("Call:\n")
-  print(object$call)
+  print(x$call)
   cat("\n")
 
-  printCoefmat(object$coefficients, P.values = FALSE, has.Pvalue = FALSE)
+  printCoefmat(x$coefficients, P.values = FALSE, has.Pvalue = FALSE)
 }
 
 
@@ -234,7 +235,8 @@ print.summary.dr4pl <- function(object, ...) {
 #' @name summary.dr4pl
 #'
 #' @param object a dr4pl object to be summarized
-#' @param ... all normal summary arguments
+#' @param parm parameters of the dr4pl object. Usually made with [dr4pl_theta]
+#' @param ... additional arguments to be passed to [calculate.dr4pl]
 #'
 #' @examples
 #' obj.dr4pl <- dr4pl(Response ~ Dose, data = sample_data_5)  # Fit a 4PL model to data
@@ -244,10 +246,10 @@ print.summary.dr4pl <- function(object, ...) {
 #' summary(obj.dr4pl)
 #'
 #' @export
-summary.dr4pl <- function(object, theta = NULL, ...) {
+summary.dr4pl <- function(object, parm = NULL, ...) {
 
-  theta <- theta %theta% ParmToLog(coef(object))
-  cal <- calculate(object, theta, ...)
+  theta <- parm %theta% ParmToLog(coef(object))
+  cal <- calculate(object, parm = theta, ...)
   TAB <- cbind(
     data.frame(Estimate = as.numeric(cal$est),
                StdErr = as.numeric(cal$std.err)),
