@@ -1,5 +1,5 @@
 ---
-title: "Derivatives"
+title: "dr4pl derivatives"
 author: "Justin T. Landis and Alice Peng"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette

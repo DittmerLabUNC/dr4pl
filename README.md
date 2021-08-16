@@ -9,11 +9,11 @@ Status](https://travis-ci.org/aubreybailey/dr4pl.svg?branch=master)](https://tra
 
 \#cran status:
 
-[![CRAN_Status_Badge](http://www.r-pkg.org/badges/version/dr4pl)](https://cran.r-project.org/package=dr4pl)
+[![CRAN\_Status\_Badge](http://www.r-pkg.org/badges/version/dr4pl)](https://cran.r-project.org/package=dr4pl)
 
 \#release version:
 
-[![packageversion](https://img.shields.io/badge/GitHub%20Package%20version-1.1.11-orange.svg?style=flat-square)](https://github.com/DittmerLabUNC/dr4pl)
+[![packageversion](https://img.shields.io/badge/GitHub%20Package%20version-2.0.0-orange.svg?style=flat-square)](https://github.com/DittmerLabUNC/dr4pl)
 
 \#\#dr4pl
 
@@ -26,18 +26,19 @@ goal of dr4pl is to bring a statistical method which is capable of
 handeling specific error cases of which other statistical packages
 produce errors. Examples of Dose Response datasets that will produce
 errors in other packages may be accessed by name once dr4pl is loaded
-and these data sets are under the names of drc_error_1, drc_error_2,
-drc_error_3, and drc_error_4. Along with these error data sets, this
+and these data sets are under the names of drc\_error\_1, drc\_error\_2,
+drc\_error\_3, and drc\_error\_4. Along with these error data sets, this
 package also supplies 13 standard example data sets for the 4PL model
-under the name sample_data_1, sampel_data_2, etc. The package dr4pl also
-alows for the user to decide how their theta variable is approximated.
-The user may choose the default logistic model or use Mead’s Method.
-Additionally, the user may decide between four loss functions to
-minimize: Squared, Absolute, Huber, or Tukey’s biweight. Please attempt
-each of the loss functions and choose the best fit from plotting the
-dr4pl object.
+under the name sample\_data\_1, sampel\_data\_2, etc. The package dr4pl
+also alows for the user to decide how their theta variable is
+approximated. The user may choose the default logistic model or use
+Mead’s Method. Additionally, the user may decide between four loss
+functions to minimize: Squared, Absolute, Huber, or Tukey’s biweight.
+Please attempt each of the loss functions and choose the best fit from
+plotting the dr4pl object.
 
-## Installation
+Installation
+------------
 
 You can install dr4pl from github with:
 
@@ -46,11 +47,12 @@ You can install dr4pl from github with:
 devtools::install_bitbucket("dittmerlab/dr4pl")
 ```
 
-## Example
+Example
+-------
 
 This is a basic example which shows you how to solve a common problem.
-This example may be used with drc_error_1, drc_error_2, drc_error_3, and
-drc_error_4:
+This example may be used with drc\_error\_1, drc\_error\_2,
+drc\_error\_3, and drc\_error\_4:
 
 ``` r
 ## basic example code, datasets
@@ -100,13 +102,14 @@ summary(b)
 #> LowerLimit  -8.3931e+03  6.5427e+01 -8.5223e+03 -8263.8406
 ```
 
-## Updates
+Updates
+-------
 
 With the release of `dr4pl (>= 2.0.0)`, `dr4pl` is getting a few quality
 improvements as well as more accurate confidence intervals. First and
 foremost, prior to `dr4pl (>= 2.0.0)`, `dr4pl` possessed an error in the
 second derivative of the model function with respects to `(theta_3)^2`.
-This has been corrected and a new vignette “dr4pl_derivatives” exists
+This has been corrected and a new vignette “dr4pl\_derivatives” exists
 showing how each derivative was calculated for this package.
 
 The `parameters` field of the `dr4pl` object has changed. This field
@@ -157,16 +160,16 @@ summary(obj, theta = coef(obj)) #grab linear space of dr4pl_param
 #> Call:
 #> dr4pl.formula(formula = Response ~ Dose, data = sample_data_3)
 #> 
-#>               Estimate      StdErr       2.5 %     97.5 %
-#> UpperLimit  5.9858e+04  6.3132e+02  5.8578e+04 61138.4538
-#> IC50        5.0795e+00  7.8946e-01  3.4784e+00     6.6806
-#> Slope      -6.1174e-01  6.4752e-02 -7.4306e-01    -0.4804
-#> LowerLimit  9.8082e+02  6.4597e+02 -3.2927e+02  2290.9105
+#>                Estimate      StdErr       2.5 %     97.5 %
+#> UpperLimit   5.9858e+04  6.1255e+02  5.8616e+04 61100.3693
+#> Log10(IC50)  7.0582e-01  8.1390e-02  5.4075e-01     0.8709
+#> Slope       -6.1174e-01  6.4982e-02 -7.4353e-01    -0.4799
+#> LowerLimit   9.8082e+02  6.2518e+02 -2.8710e+02  2248.7443
 ```
 
 Since the `dr4pl_param` object’s displayed names may change, the user is
-able to programmatically select elements with theta_1, theta_2, theta_3,
-theta_4 or by integer index.
+able to programmatically select elements with theta\_1, theta\_2,
+theta\_3, theta\_4 or by integer index.
 
 ``` r
 ParmToLog(coef(obj))["theta_2"]

@@ -20,7 +20,7 @@ test_that("S3 Generic augment works", {
 
   expect_identical(colnames(.data), c("Dose","Response",".fitted",".resid"))
   expect_identical(.data$.fitted, MeanResponse(theta, x = .data$Dose))
-  expect_identical(.data$.resid, resid(theta, x = .data$Dose, y = .data$Response))
+  expect_identical(.data$.resid, resid(theta, dose = .data$Dose, response = .data$Response))
 })
 
 test_that("S3 Generic calculate works", {

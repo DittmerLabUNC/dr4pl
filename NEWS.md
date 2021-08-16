@@ -5,7 +5,7 @@ output: md_document
 # dr4pl 2.0.0
 
 ## Main Reason for Major Update
-* A second derivative used in the Hessian Matrix (with respects to `(theta_3)^2`) has been updated to the correct value. Confidence intervals for `theta_3` should be more accurate as a result of the correction.
+* A second derivative used in the Hessian Matrix (with respects to `(theta_3)^2`) has been updated to the correct value. Confidence intervals for `theta_3` should be more accurate as a result of the correction. See 
 * dr4pl's internals have changed to help improve clarity and consistency of the code. With this change, the API associated with the `dr4pl` call and its arguments have changed slightly. Many dr4pl internal functions now dispatch on this new `dr4pl_param` class.
 
 ## General Changes

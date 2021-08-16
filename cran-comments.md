@@ -7,8 +7,8 @@ output: html_document
 
 
 ##Test environments
-* local OS X El Capitan, R 3.4.2
-* CentOS 7, R 3.4.1
+* local OS X El Capitan, R 4.1.0
+* CentOS 7, R 3.6.0
 * Windows 10, R 3.4.1
 
 
