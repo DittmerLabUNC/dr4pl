@@ -7,3 +7,7 @@
 ^cran-comments.md$
 ^README\.Rmd$
 ^README-.*\.png$
+^doc$
+^Meta$
+^README_files$
+^CRAN-RELEASE$
